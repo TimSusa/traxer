@@ -126,7 +126,7 @@ undo; traversal rejected; all gates green; real-FS evidence on disk. **MET.**
 
 ## 6. YAGNI verdict — explicit tally
 
-Counted: **71 user requirements + 6 non-functional = 77**. P1 covers **71/71** and **6/6**
+Counted: **72 user requirements + 6 non-functional = 78**. P1 covers **72/72** and **6/6**
 with real filesystem data. **0 dropped. 18 YAGNI items rejected** (12 product scopes +
 5 discarded implementation options in 8b/8c + frequency-selective controls, deliberately
 not built). **5 decisions recorded (4 resolved, 1 open); only OD-5 is shown in the GUI.
@@ -776,3 +776,15 @@ Verified: before Quit `health=200`, 1 launcher, 1 server → SIGTERM → `health
 0 launchers, 0 servers, port free, log `traxer api stopped` +
 `Traxer: App beendet — Host-Server und Worker gestoppt` → click → `health=200`,
 1/1, workspace + favourites + locale restored.
+
+## R-72: full-width source path (evaluated)
+
+| Option                                                         | Verdict          | Why                                                                                                        |
+| -------------------------------------------------------------- | ---------------- | ---------------------------------------------------------------------------------------------------------- |
+| Flexbox: `flex: 1 1 auto` on `.path-copy`, fixed title/counter | **JA**           | Uses all 697 px of free head width instead of 161 px; measured `scrollWidth == clientWidth` (no clipping). |
+| Keep `max-width: 60%` + `text-overflow: ellipsis`              | **NEIN**         | Was the reported defect: only ~23 % of the available width, path truncated.                                |
+| Second full-width row / wrapping path                          | **NEIN (YAGNI)** | Costs vertical height the table needs; flex filling the same row already shows the complete path.          |
+| `title` with the full path                                     | **JA**           | Keeps long mounted-drive paths inspectable without losing select/copy.                                     |
+
+RED → GREEN loop measured in-browser: 161 px / `scrollWidth 338 > clientWidth 143`
+→ 647 px / `scrollWidth 629 == clientWidth 629`.

@@ -202,9 +202,9 @@ shared between server and client.
 | Biome            | 90 files, 0 errors / 0 warnings                        |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
 | Tests            | 30 test files / 115 tests (real temporary filesystems) |
-| Production build | 184.90 kB JS (gzip 61.17 kB)                           |
+| Production build | 184.95 kB JS (gzip 61.19 kB)                           |
 | TDD replay       | 29 modules, 29 RED / 29 GREEN                          |
-| Requirements     | 71 user requirements + 6 non-functional                |
+| Requirements     | 72 user requirements + 6 non-functional                |
 
 Evidence: `verification/tdd-transcript.txt`, `verification/p1-evidence.md`,
 `STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
@@ -372,3 +372,12 @@ Favoriten und Sprache.
 Quit der App ist „Beenden" im Dock der definierte Weg. `install.sh` beendet einen
 laufenden Launcher vor dem Ersetzen des Bundles, damit keine Alt-Instanz
 überlebt.
+
+## Vollständige Pfadanzeige
+
+Der aktuelle Quellpfad im Kopf der Übersichtsliste nutzt per Flexbox den
+**gesamten freien Platz** zwischen dem Titel „Übersicht" und dem Track-Zähler:
+`.path-copy` ist `display: flex; flex: 1 1 auto`, Titel und Zähler bleiben
+`flex: 0 0 auto`. Dadurch wird der Pfad nicht mehr künstlich auf 60 % der
+Kopfzeile begrenzt oder mit `…` abgeschnitten; der volle Pfad steht zusätzlich
+als Tooltip (`title`) bereit und bleibt wie bisher markier/kopierbar.

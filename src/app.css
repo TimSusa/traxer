@@ -924,11 +924,14 @@ button, input, select { font: inherit; }
 .inline-create__row { display: flex; gap: 8px; margin-top: 6px; }
 .inline-create__row .input { flex: 1; }
 
+/* Use the whole free width between the "Übersicht" title and the counter. */
+.track-head > .panel__title,
+.track-head > .folder-count { flex: 0 0 auto; }
 .path-copy {
-  display: inline-flex;
+  display: flex;
+  flex: 1 1 auto;
   align-items: center;
   gap: 6px;
-  max-width: 60%;
   min-width: 0;
   padding: 3px 8px;
   border: 1px solid var(--line);
@@ -936,20 +939,11 @@ button, input, select { font: inherit; }
   background: var(--panel-2);
   color: var(--accent-2);
   font-size: 11px;
-  cursor: pointer;
 }
 .path-copy:hover { border-color: var(--accent-2); }
-.path-copy__icon { flex-shrink: 0; }
-.path-copy__text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: ui-monospace, monospace;
-}
-
-.path-copy { display: inline-flex; align-items: center; max-width: 60%; min-width: 0; }
 .path-copy__input {
-  flex: 1;
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
   padding: 4px 8px;
   border: 1px solid var(--line);
@@ -957,10 +951,10 @@ button, input, select { font: inherit; }
   background: var(--panel-2);
   color: var(--accent-2);
   font: 11px ui-monospace, monospace;
-  text-overflow: ellipsis;
   cursor: text;
 }
 .path-copy__btn {
+  flex: 0 0 auto;
   padding: 4px 8px;
   border: 1px solid var(--line);
   border-left: 0;

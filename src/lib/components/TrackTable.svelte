@@ -210,13 +210,14 @@ function onWindowClick(event: MouseEvent): void {
 </script>
 
 <section class="panel">
-	<div class="panel__head">
+	<div class="panel__head track-head">
 		<h2 class="panel__title">Übersicht</h2>
 	<div class="path-copy" data-testid="source-path" data-path={sourcePath}>
 		<input
 			class="path-copy__input"
 			readonly
 			value={sourcePath}
+			title={sourcePath}
 			aria-label="Ausgewählter Pfad (kopierbar)"
 			data-testid="source-path-input"
 			bind:this={pathInput}
