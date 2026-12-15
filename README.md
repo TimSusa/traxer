@@ -201,10 +201,10 @@ shared between server and client.
 | ---------------- | ------------------------------------------------------ |
 | Biome            | 90 files, 0 errors / 0 warnings                        |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
-| Tests            | 29 test files / 111 tests (real temporary filesystems) |
+| Tests            | 30 test files / 115 tests (real temporary filesystems) |
 | Production build | 184.59 kB JS (gzip 61.09 kB)                           |
-| TDD replay       | 28 modules, 28 RED / 28 GREEN                          |
-| Requirements     | 68 user requirements + 6 non-functional                |
+| TDD replay       | 29 modules, 29 RED / 29 GREEN                          |
+| Requirements     | 70 user requirements + 6 non-functional                |
 
 Evidence: `verification/tdd-transcript.txt`, `verification/p1-evidence.md`,
 `STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
@@ -329,3 +329,31 @@ validates the `Info.plist` and derives the app version from the latest `v*` tag
   „Datenquellen"-Header (nicht mehr rechts oben). Bei geschlossener Sidebar
   erscheint ein gleicher Button an der linken Kante zum Wiederöffnen.
 - Alle Bedienelemente haben **Tooltips**, die mit der Sprache wechseln.
+
+## Lebenszyklus: Start, Dock-Klick, Stop
+
+`Traxer.app` ist ein **kurzlebiger Starter**: jeder Klick auf das Dock-Icon oder im
+Finder öffnet die UI im Browser erneut, ohne einen zweiten Server zu erzeugen. Der
+Host-Server läuft als macOS **LaunchAgent** (`~/Library/LaunchAgents/com.timsusa.traxer.plist`,
+vom Launcher beim ersten Start selbst angelegt). Er gehört damit `launchd`, nicht der
+`.app` — sonst beendet LaunchServices ihn beim nächsten App-Start (SIGTERM).
+
+| Kommando                                          | Wirkung                                                                         |
+| ------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Dock-Klick / `open -a Traxer.app`                 | Server bei Bedarf starten, Browser nach vorn holen                              |
+| `make stop`                                       | Server sauber per SIGTERM beenden (graceful `server.close()`), danach Port frei |
+| `make uninstall`                                  | `stop` + App entfernen                                                          |
+| `~/Library/Application Support/Traxer/traxer.log` | Server-Log (Start/Shutdown/Fehler)                                              |
+
+`server/index.ts` behandelt `SIGTERM`, `SIGINT` und `SIGHUP` mit `server.close()` und
+`closeAllConnections()` (SSE-Clients halten sonst Verbindungen offen). Der Launcher
+meldet Startfehler oder einen belegten Port per Dialog statt still zu sterben.
+
+## Persistierter Workspace (überlebt Neuinstallation)
+
+Quelle, Zielordner, Favoriten, aufgeklappte Bäume und Sprache liegen **auf dem Host**
+in `~/Library/Application Support/Traxer/workspace.json` — nicht nur im Browser.
+Beim Start lädt die App `GET /api/workspace`, bei jeder Änderung schreibt sie
+`POST /api/workspace` (normalisiert durch `parseWorkspace()`). `localStorage` bleibt
+Offline-Fallback. `make uninstall` löscht diese Benutzerdaten nicht.
+Laufende Scan-Worker werden beim Stop via `cancelAllScans()` beendet.

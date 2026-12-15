@@ -1,4 +1,5 @@
 import type { MoveTargetKind } from "./enums";
+import type { WorkspaceState } from "./workspace-state";
 import type {
 	Decision,
 	DeferredStatus,
@@ -121,6 +122,10 @@ export interface MoveOrigin {
 	readonly toAbsolute: string;
 }
 
+export interface WorkspaceResult {
+	readonly state: WorkspaceState | null;
+}
+
 export interface FavoriteStatusResult {
 	readonly statuses: Record<string, boolean>;
 }
@@ -181,6 +186,8 @@ export interface SourceProvider {
 	folderInfo(path: string): Promise<FolderInfo>;
 	restoreFile(origin: MoveOrigin): Promise<RestoreFileResult>;
 	favoriteStatus(paths: readonly string[]): Promise<FavoriteStatusResult>;
+	loadWorkspace(): Promise<WorkspaceResult>;
+	saveWorkspace(state: WorkspaceState): Promise<void>;
 	discardFile(folderPath: string, name: string): Promise<DiscardFileResult>;
 	duration(trackId: string): Promise<DurationResult>;
 	createFolder(parentFolderId: string, name: string, parentPath?: string): Promise<MutationResult>;

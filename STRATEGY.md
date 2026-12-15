@@ -126,7 +126,7 @@ undo; traversal rejected; all gates green; real-FS evidence on disk. **MET.**
 
 ## 6. YAGNI verdict — explicit tally
 
-Counted: **68 user requirements + 6 non-functional = 74**. P1 covers **68/68** and **6/6**
+Counted: **70 user requirements + 6 non-functional = 76**. P1 covers **70/70** and **6/6**
 with real filesystem data. **0 dropped. 18 YAGNI items rejected** (12 product scopes +
 5 discarded implementation options in 8b/8c + frequency-selective controls, deliberately
 not built). **5 decisions recorded (4 resolved, 1 open); only OD-5 is shown in the GUI.
@@ -736,3 +736,28 @@ only packages it. `scripts/package_release.py` writes the SemVer into
 | Central `messages` catalogue in `src/lib/i18n.ts` + Svelte context | **JA**           | One source of truth for labels and tooltips; no prop drilling through 14 components, typed `TranslationKey`.                                                  |
 | `locale` in the persisted workspace                                | **JA**           | Restored with sources/favourites on reload.                                                                                                                   |
 | Per-component inline translations                                  | **NEIN (YAGNI)** | Duplicates strings and drifts out of sync; the context is the single access point.                                                                            |
+
+## R-69: app lifecycle (evaluated)
+
+Symptom: a Dock click on an already-running app showed nothing; a second launch
+killed the server silently (`EADDRINUSE` on the next start).
+
+| Option                                                      | Verdict                 | Why                                                                                                                                                                                                            |
+| ----------------------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `launchd` LaunchAgent, short-lived `.app` starter           | **JA**                  | Every Dock click re-runs the launcher and brings the browser forward; the server's _responsible pid_ is launchd, so LaunchServices cannot terminate it. `kickstart` without `-k` never kills a healthy server. |
+| `nohup` + `setsid`                                          | **NEIN (falsifiziert)** | Tested: relaunch still delivered SIGTERM. macOS tracks the app as responsible pid, not the process group.                                                                                                      |
+| Double fork to `launchd` (pid 1)                            | **NEIN (falsifiziert)** | Tested: `parent=1` and own session, still SIGTERM on relaunch.                                                                                                                                                 |
+| Graceful `SIGTERM`/`SIGINT`/`SIGHUP` in `server/index.ts`   | **JA**                  | `server.close()` + `closeAllConnections()` so SSE clients never block shutdown.                                                                                                                                |
+| `make stop` / `make uninstall` with PID + listener fallback | **JA**                  | One defined stop path; `stop` also runs inside `make install` before replacing the app.                                                                                                                        |
+
+Verified loop: stop → 0 servers / port free → 4 consecutive launches → always
+`health=200` with exactly 1 server → stop → 0 servers → restart → `health=200`.
+
+## R-70: host-side workspace & worker cleanup (evaluated)
+
+| Option                                                                            | Verdict  | Why                                                                                                                           |
+| --------------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `~/Library/Application Support/Traxer/workspace.json` + `GET/POST /api/workspace` | **JA**   | Survives reinstall, shared by every browser/iPad; `parseWorkspace()` normalises host + localStorage with one source of truth. |
+| `localStorage` only                                                               | **NEIN** | Bound to one browser profile and lost on profile change. Kept as offline fallback.                                            |
+| `cancelAllScans()` on `SIGTERM`                                                   | **JA**   | `startScan()` uses real `worker_threads`; they must not outlive the HTTP server.                                              |
+| Delete state on `uninstall`                                                       | **NEIN** | User data must not be destroyed by a reinstall cycle.                                                                         |

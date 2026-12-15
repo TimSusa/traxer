@@ -14,7 +14,7 @@ describe("enums", () => {
 		expect(decisionForDirection(SwipeDirection.Right)).toBe(Decision.Keep);
 	});
 	it("lists all 19 requirements and the real provider", () => {
-		expect(Object.keys(Requirement)).toHaveLength(68);
+		expect(Object.keys(Requirement)).toHaveLength(70);
 		expect(Requirement.R19).toBe("R-19");
 		expect(Requirement.R21).toBe("R-21");
 		expect(Requirement.R26).toBe("R-26");
@@ -38,6 +38,8 @@ describe("enums", () => {
 		expect(Requirement.R66).toBe("R-66");
 		expect(Requirement.R67).toBe("R-67");
 		expect(Requirement.R68).toBe("R-68");
+		expect(Requirement.R69).toBe("R-69");
+		expect(Requirement.R70).toBe("R-70");
 		expect(ProviderId.Http).toBe("http");
 	});
 	it("keeps tuning constants", () => {

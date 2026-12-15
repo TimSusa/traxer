@@ -4,7 +4,7 @@ PREFIX ?= /Applications
 DOCK ?= 0
 BUILD_DIR := release-artifacts
 
-.PHONY: help deps build verify icons fetch-tags app install dock uninstall run clean
+.PHONY: help deps build verify icons fetch-tags app install stop dock uninstall run clean
 
 help:
 	@echo "Traxer — make targets"
@@ -14,6 +14,7 @@ help:
 	@echo "  make install    install to $(PREFIX)/Traxer.app  (DOCK=1 adds a Dock icon)"
 	@echo "  make dock       add/refresh the Dock icon for $(PREFIX)/Traxer.app"
 	@echo "  make uninstall  remove $(PREFIX)/Traxer.app"
+	@echo "  make stop       stop the managed host server cleanly"
 	@echo "  make run        run the host API in development mode"
 	@echo "  make clean      remove build output"
 	@echo "Overrides: PREFIX=$$HOME/Applications DOCK=1"
@@ -46,7 +47,10 @@ install: app
 dock:
 	bash scripts/dock.sh "$(PREFIX)/Traxer.app"
 
-uninstall:
+stop:
+	bash scripts/stop.sh
+
+uninstall: stop
 	rm -rf "$(PREFIX)/Traxer.app"
 	@echo "removed $(PREFIX)/Traxer.app (unpin the Dock icon via right-click if pinned)"
 

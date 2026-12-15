@@ -21,7 +21,9 @@ import type {
 	SourceNode,
 	SourceProvider,
 	Track,
+	WorkspaceResult,
 } from "./types";
+import type { WorkspaceState } from "./workspace-state";
 
 export const API_BASE = "/api";
 
@@ -135,6 +137,12 @@ export function createHttpProvider(): SourceProvider {
 		},
 		discardFile(folderPath: string, name: string): Promise<DiscardFileResult> {
 			return post<DiscardFileResult>("/discard-file", { folderPath, name });
+		},
+		loadWorkspace(): Promise<WorkspaceResult> {
+			return request<WorkspaceResult>("/workspace");
+		},
+		async saveWorkspace(state: WorkspaceState): Promise<void> {
+			await post("/workspace", state);
 		},
 		favoriteStatus(paths: readonly string[]): Promise<FavoriteStatusResult> {
 			return post<FavoriteStatusResult>("/favorite-status", { paths });

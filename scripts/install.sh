@@ -30,6 +30,8 @@ if [ ! -d "$SRC" ]; then
 fi
 
 mkdir -p "$PREFIX"
+# An update must not leave an old server holding port 8787.
+bash "$(dirname "$0")/stop.sh" || true
 DEST="$PREFIX/Traxer.app"
 rm -rf "$DEST"
 cp -R "$SRC" "$DEST"

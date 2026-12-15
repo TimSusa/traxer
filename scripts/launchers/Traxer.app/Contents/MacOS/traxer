@@ -1,18 +1,69 @@
 #!/usr/bin/env bash
-set -euo pipefail
+# Traxer launcher: every Dock/Finder click brings the UI forward.
+# The host server runs as a launchd LaunchAgent, never as a child of the .app:
+# LaunchServices kills any process with the app as its "responsible pid"
+# when the app is launched again, even after setsid/double-fork.
+set -uo pipefail
 RESOURCES="$(cd "$(dirname "$0")/../Resources" && pwd)"
 cd "$RESOURCES"
-# GUI apps do not inherit the terminal PATH; cover Bun's standard install locations.
 export PATH="$HOME/.bun/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+
+LABEL="com.timsusa.traxer"
+STATE_DIR="$HOME/Library/Application Support/Traxer"
+AGENT_DIR="$HOME/Library/LaunchAgents"
+PLIST="$AGENT_DIR/$LABEL.plist"
+LOG_FILE="$STATE_DIR/traxer.log"
+DOMAIN="gui/$(id -u)"
+mkdir -p "$STATE_DIR" "$AGENT_DIR"
+
 if ! command -v bun >/dev/null 2>&1; then
   osascript -e 'display alert "Traxer needs Bun 1.3+" message "Install it from https://bun.sh, then start Traxer again."' || true
   exit 1
 fi
-bun server/index.ts &
-SERVER_PID=$!
-for _ in $(seq 1 20); do
-  if curl -sf http://127.0.0.1:8787/api/library >/dev/null 2>&1; then break; fi
-  sleep 0.5
+BUN="$(command -v bun)"
+
+healthy() {
+  curl -sf --max-time 2 http://127.0.0.1:8787/api/health >/dev/null 2>&1
+}
+alert() {
+  osascript -e "display alert \"Traxer\" message \"$1\"" || true
+}
+
+# Self-contained: also works for a plain drag-to-/Applications install.
+cat > "$PLIST" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>$LABEL</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>$BUN</string>
+    <string>server/index.ts</string>
+  </array>
+  <key>WorkingDirectory</key><string>$RESOURCES</string>
+  <key>StandardOutPath</key><string>$LOG_FILE</string>
+  <key>StandardErrorPath</key><string>$LOG_FILE</string>
+  <key>RunAtLoad</key><false/>
+  <key>KeepAlive</key><false/>
+</dict>
+</plist>
+PLIST
+
+if ! launchctl print "$DOMAIN/$LABEL" >/dev/null 2>&1; then
+  launchctl bootstrap "$DOMAIN" "$PLIST" 2>/dev/null || true
+fi
+# Start only when not running; -k would kill a healthy server on every Dock click.
+launchctl kickstart "$DOMAIN/$LABEL" 2>/dev/null || true
+
+READY=0
+for _ in $(seq 1 40); do
+  if healthy; then READY=1; break; fi
+  sleep 0.25
 done
+if [ "$READY" -ne 1 ]; then
+  alert "Der Host-Server konnte nicht starten. Details in $LOG_FILE"
+  exit 1
+fi
+
 open "http://127.0.0.1:8787"
-wait "$SERVER_PID"

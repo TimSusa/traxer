@@ -14,6 +14,8 @@ import type {
 	SourceInfo,
 } from "../src/lib/types.ts";
 import { revealInvocation, resolveReveal } from "../src/lib/reveal.ts";
+import { readWorkspace, writeWorkspace } from "./workspace.ts";
+import { cancelAllScans } from "./scans.ts";
 import {
 	API_HOST,
 	API_PORT,
@@ -141,6 +143,15 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 					url.searchParams.get("parentId") ?? "",
 				),
 			);
+			return;
+		}
+		if (pathname === "/api/workspace" && req.method === "GET") {
+			sendJson(res, 200, { state: await readWorkspace() });
+			return;
+		}
+		if (pathname === "/api/workspace" && req.method === "POST") {
+			const state = await writeWorkspace(await readJson<unknown>(req));
+			sendJson(res, 200, { state });
 			return;
 		}
 		if (pathname === "/api/library") {
@@ -425,8 +436,26 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 process.on("unhandledRejection", (reason) => console.error("unhandled rejection", reason));
 process.on("uncaughtException", (error) => console.error("uncaught exception", error));
 
-createServer((req, res) => {
+const server = createServer((req, res) => {
 	void handle(req, res).catch((error) => console.error("request failed", error));
-}).listen(API_PORT, API_HOST, () => {
+});
+server.listen(API_PORT, API_HOST, () => {
 	console.log(`traxer api ready on http://${API_HOST}:${API_PORT}`);
 });
+
+function shutdown(signal: string): void {
+	console.log(`traxer api shutting down (${signal})`);
+	const cancelled = cancelAllScans();
+	if (cancelled > 0) console.log(`cancelled ${cancelled} scan worker(s)`);
+	server.close(() => {
+		console.log("traxer api stopped");
+		process.exit(0);
+	});
+	// SSE clients hold connections open; close them so shutdown never hangs.
+	if (typeof server.closeAllConnections === "function") server.closeAllConnections();
+	setTimeout(() => process.exit(0), 3_000).unref();
+}
+
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));
+process.on("SIGHUP", () => shutdown("SIGHUP"));

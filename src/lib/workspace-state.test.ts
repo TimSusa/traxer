@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { Locale } from "./enums";
 import {
 	EMPTY_WORKSPACE,
+	parseWorkspace,
 	WORKSPACE_STORAGE_KEY,
 	loadWorkspaceState,
 	saveWorkspaceState,
@@ -80,5 +81,16 @@ describe("workspace persistence", () => {
 				null,
 			),
 		).not.toThrow();
+	});
+
+	it("parses raw host JSON and rejects junk", () => {
+		expect(parseWorkspace(null)).toEqual(EMPTY_WORKSPACE);
+		expect(parseWorkspace("not json")).toEqual(EMPTY_WORKSPACE);
+		expect(parseWorkspace({ sourcePath: "/x", targets: [1, "/ok", null] })).toMatchObject({
+			sourcePath: "/x",
+			targets: ["/ok"],
+			expandedSources: ["host"],
+			locale: Locale.De,
+		});
 	});
 });

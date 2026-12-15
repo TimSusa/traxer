@@ -867,7 +867,7 @@ function toggleLocale(): void {
 }
 
 function persistWorkspace(): void {
-	saveWorkspaceState({
+	const state = {
 		sourcePath: source?.path ?? null,
 		targetPath: targetFolderPath,
 		targets: chosenTargets,
@@ -875,7 +875,9 @@ function persistWorkspace(): void {
 		expandedTargets,
 		favorites,
 		locale,
-	});
+	};
+	saveWorkspaceState(state);
+	void provider.saveWorkspace(state).catch(() => undefined);
 }
 
 async function copySourcePath(): Promise<void> {
@@ -896,7 +898,15 @@ function onExpandedSourcesChange(ids: readonly string[]): void {
 }
 
 async function restoreWorkspace(): Promise<void> {
-	const saved = loadWorkspaceState();
+	// Host-side JSON is the source of truth: it survives reinstalls and is shared
+	// by every browser/iPad. localStorage is only the offline fallback.
+	let saved = loadWorkspaceState();
+	try {
+		const remote = await provider.loadWorkspace();
+		if (remote.state) saved = remote.state;
+	} catch {
+		// older host or offline — keep the local state
+	}
 	if (saved.sourcePath) await chooseSource({ path: saved.sourcePath });
 	chosenTargets = saved.targets;
 	expandedTargets = saved.expandedTargets;

@@ -34,12 +34,11 @@ function browserStorage(): Storage | null {
 	}
 }
 
-export function loadWorkspaceState(storage: Storage | null = browserStorage()): WorkspaceState {
-	if (!storage) return EMPTY_WORKSPACE;
+/** Pure normaliser — shared by localStorage and the host-side JSON store. */
+export function parseWorkspace(raw: unknown): WorkspaceState {
+	if (!raw || typeof raw !== "object") return EMPTY_WORKSPACE;
 	try {
-		const raw = storage.getItem(WORKSPACE_STORAGE_KEY);
-		if (!raw) return EMPTY_WORKSPACE;
-		const parsed = JSON.parse(raw) as Partial<WorkspaceState>;
+		const parsed = raw as Partial<WorkspaceState>;
 		const sourcePath = typeof parsed.sourcePath === "string" ? parsed.sourcePath : null;
 		const targetPath = typeof parsed.targetPath === "string" ? parsed.targetPath : null;
 		const targets = Array.isArray(parsed.targets)
@@ -58,6 +57,17 @@ export function loadWorkspaceState(storage: Storage | null = browserStorage()): 
 			? parsed.favorites.filter((entry): entry is string => typeof entry === "string")
 			: [];
 		return { sourcePath, targetPath, targets, expandedSources, expandedTargets, favorites, locale };
+	} catch {
+		return EMPTY_WORKSPACE;
+	}
+}
+
+export function loadWorkspaceState(storage: Storage | null = browserStorage()): WorkspaceState {
+	if (!storage) return EMPTY_WORKSPACE;
+	try {
+		const raw = storage.getItem(WORKSPACE_STORAGE_KEY);
+		if (!raw) return EMPTY_WORKSPACE;
+		return parseWorkspace(JSON.parse(raw));
 	} catch {
 		return EMPTY_WORKSPACE;
 	}

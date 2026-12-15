@@ -25,6 +25,7 @@ interface WorkerMessage {
 interface ScanState {
 	last: ScanEvent | null;
 	handlers: Set<(event: ScanEvent) => void>;
+	worker: Worker | null;
 }
 
 const scans = new Map<string, ScanState>();
@@ -35,11 +36,12 @@ export function startScan(
 	onDone: (snapshot: LibrarySnapshot, index: ReadonlyMap<string, string>) => void,
 ): string {
 	const id = randomUUID();
-	const state: ScanState = { last: null, handlers: new Set() };
+	const state: ScanState = { last: null, handlers: new Set(), worker: null };
 	scans.set(id, state);
 	const worker = new Worker(new URL("./scan-worker.ts", import.meta.url), {
 		workerData: { root, source },
 	});
+	state.worker = worker;
 	const publish = (event: ScanEvent): void => {
 		state.last = event;
 		for (const handler of [...state.handlers]) handler(event);
@@ -49,9 +51,11 @@ export function startScan(
 			onDone(message.snapshot, new Map(message.index ?? []));
 			publish({ type: "done", snapshot: message.snapshot });
 			void worker.terminate();
+			state.worker = null;
 		} else if (message.type === "scan-error") {
 			publish({ type: "scan-error", message: message.message ?? "Unbekannter Scanfehler" });
 			void worker.terminate();
+			state.worker = null;
 		} else {
 			publish({
 				type: "progress",
@@ -82,4 +86,22 @@ export function subscribe(id: string, handler: (event: ScanEvent) => void): () =
 	return () => {
 		state.handlers.delete(handler);
 	};
+}
+
+/** Terminate every live scan worker — called on graceful server shutdown. */
+export function cancelAllScans(): number {
+	let cancelled = 0;
+	for (const [id, state] of scans) {
+		if (state.worker) {
+			void state.worker.terminate();
+			state.worker = null;
+			cancelled += 1;
+		}
+		for (const handler of [...state.handlers]) {
+			handler({ type: "scan-error", message: "Scan abgebrochen: Server wird beendet" });
+		}
+		state.handlers.clear();
+		scans.delete(id);
+	}
+	return cancelled;
 }
