@@ -202,9 +202,9 @@ shared between server and client.
 | Biome            | 90 files, 0 errors / 0 warnings                        |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
 | Tests            | 27 test files / 107 tests (real temporary filesystems) |
-| Production build | 173.43 kB JS (gzip 57.82 kB)                           |
+| Production build | 173.44 kB JS (gzip 57.83 kB)                           |
 | TDD replay       | 26 modules, 26 RED / 26 GREEN                          |
-| Requirements     | 65 user requirements + 6 non-functional                |
+| Requirements     | 66 user requirements + 6 non-functional                |
 
 Evidence: `verification/tdd-transcript.txt`, `verification/p1-evidence.md`,
 `STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
@@ -276,3 +276,30 @@ installer. It needs Bun 1.3+ and opens the browser automatically.
 Because the bundle is not signed with a paid Developer ID, a downloaded copy
 needs a one-time **right-click → Open** (or
 `xattr -dr com.apple.quarantine /Applications/Traxer.app`).
+
+## Clone, build & `make install`
+
+```bash
+git clone https://github.com/TimSusa/traxer.git
+cd traxer
+make verify          # optional: Biome + typecheck + tests + build
+make install         # builds Traxer.app and installs it into /Applications
+make install DOCK=1 # also pins a Dock icon
+make uninstall      # removes /Applications/Traxer.app
+```
+
+`make install` is macOS-only (it builds a `.app`); on Linux and Windows use the
+portable bundles from the release. **Bun 1.3+** is required. Useful overrides:
+
+| Command                                  | Effect                                                          |
+| ---------------------------------------- | --------------------------------------------------------------- |
+| `make -n install`                        | Dry run — print every step without executing                    |
+| `make install PREFIX=$HOME/Applications` | Install into your personal Applications folder                  |
+| `make app`                               | Only build `release-artifacts/Traxer.app`                       |
+| `make dock`                              | Add/refresh the Dock icon (idempotent; backs up the Dock plist) |
+| `make run`                               | Start the host API directly in development mode                 |
+| `make clean`                             | Remove `dist/` and `release-artifacts/`                         |
+
+`make install` removes the download quarantine, makes the launcher executable,
+validates the `Info.plist` and derives the app version from the latest `v*` tag
+(falling back to `package.json`). The Dock target never adds a duplicate entry.

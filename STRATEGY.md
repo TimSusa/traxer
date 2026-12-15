@@ -126,7 +126,7 @@ undo; traversal rejected; all gates green; real-FS evidence on disk. **MET.**
 
 ## 6. YAGNI verdict — explicit tally
 
-Counted: **65 user requirements + 6 non-functional = 71**. P1 covers **65/65** and **6/6**
+Counted: **66 user requirements + 6 non-functional = 72**. P1 covers **66/66** and **6/6**
 with real filesystem data. **0 dropped. 18 YAGNI items rejected** (12 product scopes +
 5 discarded implementation options in 8b/8c + frequency-selective controls, deliberately
 not built). **5 decisions recorded (4 resolved, 1 open); only OD-5 is shown in the GUI.
@@ -706,3 +706,15 @@ stdlib and calls `iconutil`; `scripts/launchers/traxer.icns` is committed so the
 only packages it. `scripts/package_release.py` writes the SemVer into
 `CFBundleShortVersionString`/`CFBundleVersion` and produces
 `traxer-<version>-mac-app.zip`.
+
+## R-66: `make install` (evaluated)
+
+| Option                                                           | Verdict          | Why                                                                                                                                                                                           |
+| ---------------------------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Makefile` with `app` / `install` / `dock` / `uninstall` targets | **JA**           | One command from a fresh clone builds `Traxer.app` and installs it into `/Applications`. `PREFIX` makes it testable without touching the real Applications folder; `make -n` gives a dry run. |
+| Homebrew Cask / `brew install`                                   | **NEIN (YAGNI)** | Needs a maintained tap, a cask repo and review — disproportionate for a local LAN tool.                                                                                                       |
+| `pkgbuild` / signed `.pkg`                                       | **NEIN (YAGNI)** | Requires signing and macOS-only CI; the zip-with-`.app` already covers drag-to-Applications.                                                                                                  |
+| Idempotent Dock target                                           | **JA**           | Checks `persistent-apps` first, backs up the plist, then adds one entry and restarts the Dock.                                                                                                |
+
+`scripts/install.sh` validates macOS + Bun, removes quarantine and lints the plist;
+`scripts/dock.sh` is idempotent. Both are driven by the Makefile.
