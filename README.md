@@ -202,7 +202,7 @@ shared between server and client.
 | Biome            | 90 files, 0 errors / 0 warnings                        |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
 | Tests            | 30 test files / 115 tests (real temporary filesystems) |
-| Production build | 184.59 kB JS (gzip 61.09 kB)                           |
+| Production build | 184.89 kB JS (gzip 61.17 kB)                           |
 | TDD replay       | 29 modules, 29 RED / 29 GREEN                          |
 | Requirements     | 70 user requirements + 6 non-functional                |
 
