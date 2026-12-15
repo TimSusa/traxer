@@ -39,7 +39,8 @@ SOURCE  ── listen ──►  DECIDE  ──►  SINK
    card, or multi-select and hit `↳ N hierher`.
 5. **Change your mind** — every moved file has a `↩` button inside the destination
    that puts it back exactly where it came from. Nothing is deleted: removing a
-   track from a sink moves it to a marked `BIN` folder.
+   track from a sink moves it to the macOS Trash (or into a marked `BIN` folder
+   in the source root when the OS Trash is not available).
 
 ---
 
@@ -75,7 +76,7 @@ SOURCE  ── listen ──►  DECIDE  ──►  SINK
 - Expand a destination to list its tracks; the expanded state is remembered.
 - **Drag & drop** a track row onto a destination card = a real move. Multiple
   destinations mean multiple drop targets.
-- Per-item `↩` (back to origin) and `✕` (remove into `BIN`) on every destination
+- Per-item `↩` (back to origin) and `✕` (remove into the Trash) on every destination
   item. Files that were already in the folder are never given an undo button.
 
 ### Speed
@@ -84,7 +85,7 @@ SOURCE  ── listen ──►  DECIDE  ──►  SINK
   path in its header, and horizontal scrollbars only when needed.
 - Full-height flex/grid layout: source tree, track list and expanded destination
   lists consume all available space.
-- Colour-coded status: `Nicht gehört` / `Gehört` / `Gehört · positiv` / `BIN`.
+- Colour-coded status: `Nicht gehört` / `Gehört` / `Gehört · positiv` / `Papierkorb`.
   A track previewed in a destination keeps its _Heard_ status after `↩`.
 - Multi-select, context menus (right-click, long touch or `⋯`), and
   "In gewählten Zielordner verschieben".
@@ -101,7 +102,7 @@ SOURCE  ── listen ──►  DECIDE  ──►  SINK
 | `Shift` + `↑` / `↓`         | Move focus in the source tree                        |
 | `Enter`                     | Activate the focused source                          |
 | `Space`                     | Play / pause                                         |
-| `Delete` / `Backspace`      | Move the selected track to `BIN`                     |
+| `Delete` / `Backspace`      | Move the selected track to the Trash                 |
 | `Cmd/Ctrl` + `Z`            | Undo the last decision or move group                 |
 | Swipe left / right on a row | Reject / keep (touch works on iPad)                  |
 | `↳ N hierher`               | Move the whole selection into the active destination |
@@ -162,9 +163,10 @@ serving `dist/` plus `/api`. Source edits on `8787` require a rebuild —
 | Path                    | Responsibility                                                                              |
 | ----------------------- | ------------------------------------------------------------------------------------------- |
 | `server/index.ts`       | Same-origin HTTP API and static `dist/`                                                     |
+| `server/trash.ts`       | macOS Trash CLI wrapper, exact destination paths and path validation                        |
 | `server/mounts.ts`      | Volume/share enumeration, lazy browse, path confinement                                     |
 | `server/walk.ts`        | Recursive real-folder walker, inode ids, WAV duration                                       |
-| `server/move.ts`        | BIN / create-folder / absolute-folder moves and undo                                        |
+| `server/move.ts`        | OS Trash / BIN fallback / folder moves and undo                                             |
 | `server/move-log.ts`    | Per-file origin history for destination-level undo                                          |
 | `server/folder-info.ts` | Track count and listing for a destination                                                   |
 | `server/scans.ts`       | Background scans with SSE progress                                                          |
@@ -185,8 +187,12 @@ shared between server and client.
   reveal, move or delete check.
 - Write permission (`W_OK`) is verified before every mutation; read-only
   volumes fail with an explicit error.
-- `BIN` folders carry a `.traxer-bin` marker, so a foreign folder is never
-  reused. Removal moves a file into `BIN` — there is no `unlink`.
+- On macOS 15+ rejection moves a file straight into the OS Trash via
+  `/usr/bin/trash`. The exact destination is stored in the receipt, so Undo
+  puts the file back at its original path. There is no `unlink`.
+- Only when the OS Trash is genuinely unavailable does Traxer create a marked
+  `BIN` folder (`.traxer-bin` marker) in the source root, so rejected files
+  stay findable; a foreign folder is never reused.
 - Moved files disappear from the overview and can be restored to their exact
   original path; the server returns a fresh snapshot after every mutation.
 - No credentials, tokens or `.env` files are part of the repository.
@@ -199,15 +205,15 @@ shared between server and client.
 
 | Gate             | Result                                                 |
 | ---------------- | ------------------------------------------------------ |
-| Biome            | 90 files, 0 errors / 0 warnings                        |
+| Biome            | 571 files, 0 errors / 0 warnings                       |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
-| Tests            | 30 test files / 115 tests (real temporary filesystems) |
-| Production build | 184.96 kB JS (gzip 61.19 kB)                           |
+| Tests            | 31 test files / 120 tests (real temporary filesystems) |
+| Production build | 185.44 kB JS (gzip 61.34 kB)                           |
 | TDD replay       | 29 modules, 29 RED / 29 GREEN                          |
 | Requirements     | 73 user requirements + 6 non-functional                |
 
 Evidence: `verification/tdd-transcript.txt`, `verification/p1-evidence.md`,
-`STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
+`scripts/verify-launch.sh`, `STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
 exercised sources, waveform, hotkeys, swipes, drag & drop, multi-move,
 destination preview, per-item undo, column resize and persistence with
 0 JavaScript errors.
@@ -366,7 +372,12 @@ führt `scripts/stop.sh` aus (Host-Server inkl. Scan-Worker, verwaiste Prozesse,
 Port 8787 frei) und beendet dann die App selbst. Der Host-Workspace in
 `~/Library/Application Support/Traxer/workspace.json` bleibt erhalten — der
 nächste Klick auf das Dock-Icon ist ein echter Kaltstart mit Quelle, Zielen,
-Favoriten und Sprache.
+Favoriten und Sprache. Der Launcher bringt dabei den bereits offenen Traxer-Tab
+nach vorn und lädt ihn neu (Chrome, Safari best-effort per AppleEvents), statt
+bei jedem Start einen weiteren Tab zu öffnen; nur wenn noch kein Tab existiert,
+wird `open` auf die App-URL ausgeführt. `scripts/verify-launch.sh` prüft drei
+aufeinanderfolgende Starts (Force Quit, Dock Quit, Kaltstart) auf genau einen Tab
+und einen wiederhergestellten Workspace.
 
 `make stop` beendet nur den Host-Server (Entwickler-Kommando); für den kompletten
 Quit der App ist „Beenden" im Dock der definierte Weg. `install.sh` beendet einen

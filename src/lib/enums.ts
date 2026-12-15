@@ -40,7 +40,7 @@ export const OrganizeMode = {
 export type OrganizeMode = (typeof OrganizeMode)[keyof typeof OrganizeMode];
 
 export const MoveTargetKind = {
-	Bin: "bin",
+	Trash: "trash",
 	ExistingFolder: "existing-folder",
 	CreateFolder: "create-folder",
 	AbsoluteFolder: "absolute-folder",
@@ -58,7 +58,7 @@ export const EventKind = {
 	PlaybackStopped: "playback-stopped",
 	SwipeLeft: "swipe-left",
 	SwipeRight: "swipe-right",
-	MovedToBin: "moved-to-bin",
+	Trashed: "trashed",
 	Undo: "undo",
 	ProviderPing: "provider-ping",
 	FolderSelected: "folder-selected",

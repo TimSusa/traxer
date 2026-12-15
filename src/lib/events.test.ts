@@ -11,13 +11,13 @@ describe("event log", () => {
 		expect(second[1]?.provider).toBe(ProviderId.Http);
 	});
 	it("formats both the event and its provider", () => {
-		const log = appendEvent([], EventKind.MovedToBin, "BIN/Track", ProviderId.Http);
+		const log = appendEvent([], EventKind.Trashed, "/Users/tim/.Trash/Track.mp3", ProviderId.Http);
 		const event = log[0];
 		if (!event) throw new Error("expected an event");
 		const text = formatEvent(event);
-		expect(text).toContain(EventKind.MovedToBin);
+		expect(text).toContain(EventKind.Trashed);
 		expect(text).toContain(`provider=${ProviderId.Http}`);
-		expect(text).toContain("BIN/Track");
+		expect(text).toContain("/.Trash/Track.mp3");
 	});
 	it("caps the log at the configured limit", () => {
 		let log = appendEvent([], EventKind.SourceConnected, "start", ProviderId.Http);

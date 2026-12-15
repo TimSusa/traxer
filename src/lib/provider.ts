@@ -52,7 +52,7 @@ function post<T>(path: string, body: unknown): Promise<T> {
 
 export function createHttpProvider(): SourceProvider {
 	const receipts: MoveReceipt[] = [];
-	const bin = new Set<string>();
+	const trashed = new Set<string>();
 	const mediaUrl = (track: Track): string => `${API_BASE}/media?id=${encodeURIComponent(track.id)}`;
 	return {
 		id: ProviderId.Http,
@@ -107,20 +107,20 @@ export function createHttpProvider(): SourceProvider {
 			const source: AudioSource = { url: mediaUrl(track), label: track.name };
 			return source;
 		},
-		async moveToBin(track) {
+		async trashTrack(track) {
 			const result = await post<MutationResult>("/move", {
 				trackIds: [track.id],
-				target: { kind: MoveTargetKind.Bin },
+				target: { kind: MoveTargetKind.Trash },
 			});
 			const receipt = result.receipts[0];
 			if (!receipt) throw new Error("Verschieben abgelehnt");
 			receipts.push(receipt);
-			bin.add(track.id);
+			trashed.add(track.id);
 			return result;
 		},
 		async restore(receipt) {
 			const result = await post<MutationResult>("/undo", { receipts: [receipt] });
-			bin.delete(receipt.trackId);
+			trashed.delete(receipt.trackId);
 			return result;
 		},
 		async organize(draft, trackIds) {
@@ -162,8 +162,8 @@ export function createHttpProvider(): SourceProvider {
 		moves() {
 			return receipts;
 		},
-		binIds() {
-			return [...bin];
+		trashedIds() {
+			return [...trashed];
 		},
 	};
 }

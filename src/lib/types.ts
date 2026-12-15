@@ -82,7 +82,7 @@ export interface MoveReceipt {
 }
 
 export type MoveTarget =
-	| { readonly kind: typeof MoveTargetKind.Bin }
+	| { readonly kind: typeof MoveTargetKind.Trash }
 	| { readonly kind: typeof MoveTargetKind.ExistingFolder; readonly folderId: string }
 	| { readonly kind: typeof MoveTargetKind.AbsoluteFolder; readonly path: string }
 	| {
@@ -180,7 +180,7 @@ export interface SourceProvider {
 	loadLibrary(): Promise<LibrarySnapshot>;
 	mediaUrl(track: Track): string;
 	audioFor(track: Track): AudioSource;
-	moveToBin(track: Track): Promise<MutationResult>;
+	trashTrack(track: Track): Promise<MutationResult>;
 	restore(receipt: MoveReceipt): Promise<MutationResult>;
 	organize(draft: OrganizeDraft, trackIds: readonly string[]): Promise<OrganizeResult>;
 	folderInfo(path: string): Promise<FolderInfo>;
@@ -193,7 +193,7 @@ export interface SourceProvider {
 	createFolder(parentFolderId: string, name: string, parentPath?: string): Promise<MutationResult>;
 	reveal(target: RevealTarget): Promise<RevealResult>;
 	moves(): readonly MoveReceipt[];
-	binIds(): readonly string[];
+	trashedIds(): readonly string[];
 }
 
 export interface DecisionRecord {

@@ -4,19 +4,25 @@ import { makeTrack } from "../test/fixtures";
 import {
 	decide,
 	initialLibrary,
-	isInBin,
+	isRejected,
 	lastDecision,
 	markHeard,
 	nextUndecided,
 	statsFor,
 	statusFor,
+	undecidedFrom,
 	undo,
 	withoutMoved,
 } from "./decisions";
 import type { MoveReceipt } from "./types";
 
 const tracks = [makeTrack({ id: "a" }), makeTrack({ id: "b" }), makeTrack({ id: "c" })];
-const receipt: MoveReceipt = { trackId: "b", from: "b", to: "BIN/b", provider: ProviderId.Http };
+const receipt: MoveReceipt = {
+	trackId: "b",
+	from: "b",
+	to: "/Users/tim/.Trash/b",
+	provider: ProviderId.Http,
+};
 
 describe("decision engine", () => {
 	it("marks a playing track heard and lets a decision win", () => {
@@ -66,19 +72,27 @@ describe("decision engine", () => {
 		expect(statsFor(state).positive).toBe(1);
 		expect(state.history).toHaveLength(1);
 	});
-	it("records a reject with a BIN receipt as heard-negative", () => {
+	it("records a reject with a Trash receipt as heard-negative", () => {
 		const state = decide(initialLibrary(tracks), "b", Decision.Reject, receipt);
 		expect(statusFor(state, "b")).toBe(TrackStatus.HeardNegative);
-		expect(isInBin(state, "b")).toBe(true);
+		expect(isRejected(state, "b")).toBe(true);
 		expect(lastDecision(state)?.receipt).toEqual(receipt);
 	});
 	it("undoes the last decision and restores unheard", () => {
 		const decided = decide(initialLibrary(tracks), "b", Decision.Reject, receipt);
 		const state = undo(decided);
 		expect(statusFor(state, "b")).toBe(TrackStatus.Unheard);
-		expect(isInBin(state, "b")).toBe(false);
+		expect(isRejected(state, "b")).toBe(false);
 		expect(state.history).toHaveLength(0);
 		expect(lastDecision(state)).toBeNull();
+	});
+	it("keeps the cursor on the track that slid into a removed slot", () => {
+		const state = initialLibrary(tracks);
+		expect(undecidedFrom(state, 1)).toBe(1);
+		expect(undecidedFrom(state, 3)).toBe(0);
+		const decided = decide(state, "b", Decision.Reject, null);
+		expect(undecidedFrom(decided, 1)).toBe(2);
+		expect(nextUndecided(decided, 1)).toBe(2);
 	});
 	it("skips decided tracks and wraps around", () => {
 		const state = decide(initialLibrary(tracks), "a", Decision.Keep, null);

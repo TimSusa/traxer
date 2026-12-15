@@ -22,6 +22,7 @@ import {
 	nextUndecided,
 	statsFor,
 	statusFor,
+	undecidedFrom,
 	undo as undoLibrary,
 	withoutMoved,
 } from "./lib/decisions";
@@ -187,7 +188,7 @@ async function discardTargetTrack(folderPath: string, name: string): Promise<voi
 		if (previewPath === `${folderPath}/${name}`) stopPreview();
 		applySnapshot(result.snapshot);
 		void refreshFolderInfo([folderPath]);
-		emit(EventKind.TracksMoved, `${name} → BIN`);
+		emit(EventKind.TracksMoved, `${name} → Papierkorb`);
 	} catch (error) {
 		emit(EventKind.WriteDenied, error instanceof Error ? error.message : String(error));
 	}
@@ -426,6 +427,7 @@ async function swipeTrack(
 	direction: SwipeDirection,
 	advance: boolean,
 ): Promise<void> {
+	const removedIndex = currentIndex ?? 0;
 	const decision = decisionForDirection(direction);
 	emit(
 		direction === SwipeDirection.Left ? EventKind.SwipeLeft : EventKind.SwipeRight,
@@ -436,16 +438,18 @@ async function swipeTrack(
 		let receipt: MoveReceipt | null = null;
 		let result: MutationResult | null = null;
 		if (decision === Decision.Reject) {
-			result = await provider.moveToBin(track);
+			result = await provider.trashTrack(track);
 			receipt = result.receipts[0] ?? null;
-			if (receipt) emit(EventKind.MovedToBin, receipt.to);
+			if (receipt) emit(EventKind.Trashed, receipt.to);
 		}
 		// Record against the pre-move library: the refreshed snapshot may not contain
-		// the moved track id (e.g. when the walk is truncated), which used to drop BIN + undo.
+		// the moved track id (e.g. when the walk is truncated), which used to drop Trash + undo.
 		library = decide(library, track.id, decision, receipt);
 		if (result) applySnapshot(result.snapshot, [track.id]);
 		if (!advance) return;
-		const next = nextUndecided(library, currentIndex ?? 0);
+		const next = result
+			? undecidedFrom(library, removedIndex)
+			: nextUndecided(library, removedIndex);
 		if (next === null) {
 			currentIndex = null;
 			emit(EventKind.PlaybackStopped, "Alle Tracks bewertet");
@@ -493,7 +497,7 @@ async function undoLast(): Promise<void> {
 			applySnapshot(result.snapshot);
 		}
 		library = undoLibrary(library);
-		emit(EventKind.Undo, `${last.trackId}${last.receipt ? " · aus BIN zurück" : ""}`);
+		emit(EventKind.Undo, `${last.trackId}${last.receipt ? " · aus dem Papierkorb zurück" : ""}`);
 		const index = library.tracks.findIndex((track) => track.id === last.trackId);
 		if (index >= 0) selectTrack(index);
 	} catch (error) {

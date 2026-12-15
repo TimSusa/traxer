@@ -29,6 +29,16 @@ let wavesurfer: WaveSurfer | null = null;
 let ready = $state(false);
 let phase = $state("created");
 let clockFrame = 0;
+let gestureSeen = false;
+
+/** Browsers may suspend the context until one real pointer/key gesture. */
+function canAutoplay(): boolean {
+	return gestureSeen || (navigator.userActivation?.hasBeenActive ?? false);
+}
+
+function markGesture(): void {
+	gestureSeen = true;
+}
 
 function startClock(): void {
 	if (clockFrame) return;
@@ -54,6 +64,8 @@ export function stop(): void {
 }
 
 onMount(() => {
+	document.addEventListener("pointerdown", markGesture, { capture: true, once: true });
+	document.addEventListener("keydown", markGesture, { capture: true, once: true });
 	wavesurfer = WaveSurfer.create({
 		container: host,
 		height: WaveformHeight,
@@ -67,9 +79,9 @@ onMount(() => {
 		backend: "WebAudio",
 	});
 	wavesurfer.on("ready", (duration: number) => {
-		phase = "ready";
+		const start = startOnReady(autoplay, canAutoplay());
+		phase = start === null && autoplay ? "awaiting-gesture" : "ready";
 		onReady(duration);
-		const start = startOnReady(autoplay);
 		if (start !== null) void wavesurfer?.play(start).catch(() => undefined);
 	});
 	wavesurfer.on("interaction", (newTime: number) => {
@@ -96,6 +108,8 @@ onMount(() => {
 	});
 	ready = true;
 	return () => {
+		document.removeEventListener("pointerdown", markGesture, { capture: true });
+		document.removeEventListener("keydown", markGesture, { capture: true });
 		stopClock();
 		wavesurfer?.destroy();
 		wavesurfer = null;

@@ -14,6 +14,8 @@ AGENT_DIR="$HOME/Library/LaunchAgents"
 PLIST="$AGENT_DIR/$LABEL.plist"
 LOG_FILE="$STATE_DIR/traxer.log"
 DOMAIN="gui/$(id -u)"
+PORT=8787
+APP_URL="http://127.0.0.1:$PORT/"
 mkdir -p "$STATE_DIR" "$AGENT_DIR"
 
 if ! command -v bun >/dev/null 2>&1; then
@@ -23,10 +25,70 @@ fi
 BUN="$(command -v bun)"
 
 healthy() {
-  curl -sf --max-time 2 http://127.0.0.1:8787/api/health >/dev/null 2>&1
+  curl -sf --max-time 2 "${APP_URL}api/health" >/dev/null 2>&1
 }
 alert() {
   osascript -e "display alert \"Traxer\" message \"$1\"" || true
+}
+
+# Bring the already-open UI forward instead of opening another tab. Reload it so
+# a freshly restarted host server rebuilds its track index via the workspace restore.
+reuse_ui() {
+  local found=""
+  if pgrep -x "Google Chrome" >/dev/null 2>&1; then
+    found=$(osascript - "$APP_URL" 2>/dev/null <<'APPLESCRIPT'
+on run argv
+  set prefix to item 1 of argv
+  tell application "Google Chrome"
+    repeat with w in windows
+      set n to 1
+      repeat with t in (tabs of w)
+        if (URL of t) starts with prefix then
+          try
+            reload t
+          on error
+            set URL of t to prefix
+          end try
+          set active tab index of w to n
+          set index of w to 1
+          activate
+          return "true"
+        end if
+        set n to n + 1
+      end repeat
+    end repeat
+  end tell
+  return "false"
+end run
+APPLESCRIPT
+    ) || true
+    [ "$found" = "true" ] && return 0
+  fi
+  if pgrep -x "Safari" >/dev/null 2>&1; then
+    found=$(osascript - "$APP_URL" 2>/dev/null <<'APPLESCRIPT'
+on run argv
+  set prefix to item 1 of argv
+  tell application "Safari"
+    repeat with w in windows
+      repeat with t in (tabs of w)
+        if (URL of t) starts with prefix then
+          try
+            set URL of t to prefix
+          end try
+          set index of w to 1
+          activate
+          return "true"
+        end if
+      end repeat
+    end repeat
+  end tell
+  return "false"
+end run
+APPLESCRIPT
+    ) || true
+    [ "$found" = "true" ] && return 0
+  fi
+  return 1
 }
 
 # Self-contained: also works for a plain drag-to-/Applications install.
@@ -66,7 +128,9 @@ if [ "$READY" -ne 1 ]; then
   exit 1
 fi
 
-open "http://127.0.0.1:8787"
+if ! reuse_ui; then
+  open "$APP_URL"
+fi
 
 # Stay alive: macOS only offers "Beenden" in the Dock menu for a running app.
 # On Quit (Dock menu / SIGTERM) run the one stop path, then exit ourselves.

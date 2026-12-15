@@ -27,6 +27,7 @@ import {
 	VOLUMES_DIR,
 } from "./config.ts";
 import { readFolderInfo } from "./folder-info.ts";
+import { tryTrashFiles } from "./trash.ts";
 import { forgetMove, lookupOrigin } from "./move-log.ts";
 import { applyMove, createFolder, undoMoves, type MoveContext } from "./move.ts";
 import { browseFolders, listSources, resolveSource } from "./mounts.ts";
@@ -230,18 +231,21 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 			if (!(await fs.stat(filePath)).isFile()) throw new Error("Keine Audiodatei am Pfad");
 			const ctx = context();
 			const root = await fs.realpath(path.resolve(ctx.root));
-			const bin = path.join(root, BIN_NAME);
-			await fs.mkdir(bin, { recursive: true });
-			await fs.writeFile(path.join(bin, BIN_MARKER), "Traxer BIN folder\n").catch(() => {});
-			const extension = path.extname(body.name);
-			const stem = path.basename(body.name, extension);
-			let candidate = path.join(bin, body.name);
-			let suffix = 1;
-			while (existsSync(candidate)) {
-				candidate = path.join(bin, `${stem}-${suffix}${extension}`);
-				suffix += 1;
+			const trashed = await tryTrashFiles([filePath]);
+			if (!trashed) {
+				const bin = path.join(root, BIN_NAME);
+				await fs.mkdir(bin, { recursive: true });
+				await fs.writeFile(path.join(bin, BIN_MARKER), "Traxer BIN folder\n").catch(() => {});
+				const extension = path.extname(body.name);
+				const stem = path.basename(body.name, extension);
+				let candidate = path.join(bin, body.name);
+				let suffix = 1;
+				while (existsSync(candidate)) {
+					candidate = path.join(bin, `${stem}-${suffix}${extension}`);
+					suffix += 1;
+				}
+				await fs.rename(filePath, candidate);
 			}
-			await fs.rename(filePath, candidate);
 			forgetMove(filePath);
 			ctx.walk = await walkLibrary(root, ctx.source);
 			activeWalk = ctx.walk;

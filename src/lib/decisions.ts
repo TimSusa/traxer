@@ -66,7 +66,7 @@ export function statusFor(state: LibraryState, trackId: string): TrackStatus {
 	return decision === Decision.Keep ? TrackStatus.HeardPositive : TrackStatus.HeardNegative;
 }
 
-export function isInBin(state: LibraryState, trackId: string): boolean {
+export function isRejected(state: LibraryState, trackId: string): boolean {
 	return statusFor(state, trackId) === TrackStatus.HeardNegative;
 }
 
@@ -87,12 +87,18 @@ export function statsFor(state: LibraryState): Stats {
 	};
 }
 
-export function nextUndecided(state: LibraryState, fromIndex: number): number | null {
+/** First undecided track at or after `fromIndex`, wrapping around. */
+export function undecidedFrom(state: LibraryState, fromIndex: number): number | null {
 	const total = state.tracks.length;
-	for (let offset = 1; offset <= total; offset += 1) {
+	for (let offset = 0; offset < total; offset += 1) {
 		const index = (fromIndex + offset) % total;
 		const track = state.tracks[index];
 		if (track && state.decisions[track.id] === undefined) return index;
 	}
 	return null;
+}
+
+/** Next undecided track strictly after `fromIndex`, wrapping around. */
+export function nextUndecided(state: LibraryState, fromIndex: number): number | null {
+	return undecidedFrom(state, fromIndex + 1);
 }

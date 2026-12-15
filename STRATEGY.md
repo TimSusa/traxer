@@ -21,9 +21,9 @@ and seek-from-waveform playback.
 | R-05  | Selecting a track auto-plays it (subject to the autoplay switch)                                                                        | user brief                |
 | R-06  | Waveform built from decoded audio                                                                                                       | user brief, OD-2          |
 | R-07  | Swipe left = reject, right = keep                                                                                                       | user brief                |
-| R-08  | Rejected track moved into a real BIN folder                                                                                             | user brief, OD-4          |
+| R-08  | Rejected track moved into the real OS Trash                                                                                             | user brief, OD-4          |
 | R-09  | Move/decision undoable                                                                                                                  | user brief, OD-4          |
-| R-10  | Colour-coded overview table (unheard / positive / BIN)                                                                                  | user brief                |
+| R-10  | Colour-coded overview table (unheard / positive / Papierkorb)                                                                           | user brief                |
 | R-11  | Toggleable sidebar folder tree, tapping a folder filters the list                                                                       | mid-turn                  |
 | R-12  | Multi-select of previewed tracks                                                                                                        | mid-turn                  |
 | R-13  | Target folder specified, selected tracks moved into it                                                                                  | mid-turn, OD-4            |
@@ -42,7 +42,7 @@ and seek-from-waveform playback.
 | R-26  | Overview list centred, full-width waveform dock always visible at the bottom                                                            | follow-up                 |
 | R-27  | Up/Down navigates the track list with a keyboard                                                                                        | follow-up                 |
 | R-28  | Shift + Up/Down moves the cursor through the mounted source tree; Enter activates it                                                    | follow-up                 |
-| R-29  | Delete/Backspace moves the track straight to BIN                                                                                        | follow-up                 |
+| R-29  | Delete/Backspace moves the track straight to the OS Trash                                                                               | follow-up                 |
 | R-30  | Space toggles play/pause according to playback state                                                                                    | follow-up                 |
 | R-31  | Undo button in the toolbar and Cmd/Ctrl+Z hotkey                                                                                        | follow-up                 |
 | R-32  | Clickable time display next to the volume control: current time ↔ remaining time                                                        | follow-up                 |
@@ -68,8 +68,8 @@ and seek-from-waveform playback.
 | C4 Decoded waveform + seek | R-05, R-06, R-17, R-20, R-21                                                                                                     | `wavesurfer.js` 8.1.2 `WebAudio` backend; `interaction` event seeks and plays from the position; `Autoplay` switch via pure `playback-policy.ts`                              |
 | C5 Finder-like picker      | R-03, R-16                                                                                                                       | `SourcePickerDialog.svelte` + shared `SourceTree` with expand/collapse, search, optional collapsed manual path                                                                |
 | C6 Real folder tree        | R-11, R-14                                                                                                                       | `FolderTree.svelte` with collapse/expand chevrons, pure `flattenFolders`                                                                                                      |
-| C7 Real moves              | R-08, R-09, R-13, R-14, R-19                                                                                                     | `server/move.ts`: real `rename` to BIN / new / existing dir, W_OK, receipts + undo                                                                                            |
-| C8 Decision engine         | R-07, R-10                                                                                                                       | pure reducer, BIN status, undo stack, stats                                                                                                                                   |
+| C7 Real moves              | R-08, R-09, R-13, R-14, R-19                                                                                                     | `server/move.ts`: real `trash` (OS Trash) with Trash fallback / `rename` to new or existing dir, W_OK, receipts + undo                                                        |
+| C8 Decision engine         | R-07, R-10                                                                                                                       | pure reducer, rejected status, undo stack, stats                                                                                                                              |
 | C9 Modes                   | R-15                                                                                                                             | `AppMode`, pure `stepTrackId`, one view                                                                                                                                       |
 | C10 Transparency           | NF-05                                                                                                                            | Event log (event + provider). **GUI shows only open decisions**; resolved ones live in this strategy document                                                                 |
 | C11 Player toolbar         | R-22..R-26, R-31, R-32                                                                                                           | `PlayerToolbar.svelte`: SVG play/pause, stop, volume, clickable time (current ↔ remaining), undo, autoplay, Add/Remove icons                                                  |
@@ -108,7 +108,7 @@ implementations for development and production.
 
 **Recommendation: B.** One API, one production process, no duplicated code.
 **Definition of Done:** `/api/sources` returns a real Finder-like tree; selecting a nested
-folder finds real audio files; waveform decoded from a real file; real BIN/mkdir/moves and
+folder finds real audio files; waveform decoded from a real file; real Trash/mkdir/moves and
 undo; traversal rejected; all gates green; real-FS evidence on disk. **MET.**
 
 ## 5. Adoption verdicts
@@ -152,7 +152,7 @@ are deliberately NOT in this list.
 
 **P0 — done:** strategy + mock provider + R-01..R-15 UI capabilities.
 **P1 — this turn:** real host backend, Finder-like source tree (picker + sidebar),
-decoded waveform, recursive walk, real BIN/organise moves, both modes, waveform seek and
+decoded waveform, recursive walk, real Trash/organise moves, both modes, waveform seek and
 autoplay switch. Exit: Definition of Done with real-FS and live-browser evidence, no commit.
 **P2 — pending, NOT executed:** physical iPad LAN test, Safari codec matrix, server-side
 peaks for very large files, server-side paging (8c option C), persistence.
@@ -185,7 +185,7 @@ Progress bar is bounded by `MaxWalkDirs` because the total folder count is unkno
 the walk finishes. Cancel/abort is deliberately not added (YAGNI).
 
 - [x] All automated gates green.
-- [x] Real filesystem probe: nested audio found, BIN created/moved/restored, mkdir + move
+- [x] Real filesystem probe: nested audio found, Trash moved/restored, mkdir + move
       to existing, traversal and outside-root rejected.
 - [x] Live browser: Finder picker, decoded waveform, real folder tree, both modes, swipes,
       undo, both organise modes, sidebar expansion, seek, autoplay switch, 0 JS errors.
@@ -219,7 +219,7 @@ That is the honest trade-off; C is the follow-up if the limits are ever raised.
 ## 9. Definition of Done
 
 - [x] All automated gates green.
-- [x] Real filesystem probe: nested audio found, BIN created/moved/restored, mkdir + move
+- [x] Real filesystem probe: nested audio found, Trash created/moved/restored, mkdir + move
       to existing, traversal and outside-root rejected.
 - [x] Live browser: Finder picker, decoded waveform, real folder tree, both modes, swipes,
       undo, both organise modes, sidebar expansion, seek, autoplay switch, 0 JS errors.
@@ -281,7 +281,7 @@ generated WAV/MP3 files; `scripts/generate-fixtures.py` regenerates them.
 **Real filesystem probe** (`scripts/real_fs_probe.py`, `verification/real-fs-probe.log`):
 Pioneer `exfat`, selectable + expandable; browse total 8; `House` search → 3 folders;
 `Contents` search → 10386 folders; selecting `House - Garage #4444` → 40 audio files;
-real `audio/mpeg` stream 12,516,682 bytes; stable inode IDs; real BIN move + undo, real
+real `audio/mpeg` stream 12,516,682 bytes; stable inode IDs; real Trash move + undo, real
 `Rock/Favorites` mkdir + 2-track move, real move into `Jazz`; traversal `../escape` → 400;
 `/etc` → 400. Pioneer was read-only; all mutations against the demo fixture.
 
@@ -320,14 +320,14 @@ mutation during verification ran against the demo fixture and was restored after
   list centred and virtualised, full-width waveform dock at the bottom, Events and
   Decisions in a collapsed footer beneath it.
 - **Keyboard:** ↑/↓ track list in both modes, Shift+↑/↓ source focus, Enter activates,
-  Delete/Backspace → BIN, Space → play/pause, Cmd/Ctrl+Z → undo. `Space` also works
+  Delete/Backspace → Trash, Space → play/pause, Cmd/Ctrl+Z → undo. `Space` also works
   after a button click: the `onButton` guard was removed because `preventDefault()`
   already suppresses the native button activation.
 - **`decide()` bug:** a rejected track could vanish from the post-move snapshot
-  (truncated walk), so `decide()` no-oped and BIN/Undo stayed empty. The decision is
+  (truncated walk), so `decide()` no-oped and Trash/Undo stayed empty. The decision is
   now recorded against the pre-move library; regression test added. Live: Delete →
-  `BIN 1` with Undo enabled → toolbar Undo → `BIN 0`; Cmd+Z reverted a Keep.
-- **BIN safety:** on case-insensitive macOS volumes a folder named `BIN` collides with
+  `Trash 1` with Undo enabled → toolbar Undo → `Trash 0`; Cmd+Z reverted a Keep.
+- **Trash safety:** on case-insensitive macOS volumes a folder named `Trash` collides with
   an existing `bin`. `resolveTarget` now requires a `.traxer-bin` marker and refuses
   foreign folders. A file accidentally moved into `~/bin` during verification was
   restored to its original `Adriel Arduino/Anxiety Colors` folder; `~/bin` is clean.
@@ -356,7 +356,7 @@ the regenerated 24-file demo fixture. Live browser 1440x1000: 0 JavaScript error
   "Im Finder zeigen" emitted `#9 reveal-in-finder · .../Ambient/Slow Motion (mix).mp3 · file`.
   Right-clicking a source node opens the same menu with only the reveal entry
   (`organize hidden: True`).
-- Row actions: Remove → `BIN 1` + `#11 moved-to-bin`, toolbar Undo → `BIN 0`;
+- Row actions: Remove → `Trash 1` + `#11 moved-to-bin`, toolbar Undo → `Trash 0`;
   Add → `positiv 1`, Cmd+Z → `positiv 0`.
 - Space with a button still focused toggled `true → false` on the production build;
   the `onButton` guard was removed because `preventDefault()` already suppresses native
@@ -445,7 +445,7 @@ MODE SWITCH GONE: True | MODUS STAT GONE: True | PLAYER TITLE: Player
 EXPERT TABLE: True
 STORED: {"sourcePath":".../fixtures/demo-library","targetPath":".../demo-library/Jazz"}
 SWIPE-LEFT EVENT: #9 swipe-left · Slow Motion (mix).mp3 · Abgelehnt
-BIN AFTER SWIPE: BIN 1  (Undo restored it afterwards)
+Trash AFTER SWIPE: Trash 1  (Undo restored it afterwards)
 AFTER RELOAD source: demo-library
 RESTORED EVENT: #7 workspace-restored · .../demo-library · .../demo-library/Jazz
 TARGET RESTORED: target-item is-target
@@ -614,7 +614,7 @@ Final gates: Biome 0/0, typecheck 0/0, 25 test files / 100 tests, build 170.47 k
   player title update, and `⏸` mirrors the playing state. `mediaUrlForPath()` is a
   tested pure helper. Clearing the preview on row selection keeps the overview in sync.
 - **R-59** `POST /api/discard-file` moves a single file from its destination into the
-  source `BIN` folder (recoverable, not an irreversible `unlink`), clears its move-log
+  source `Trash` folder (recoverable, not an irreversible `unlink`), clears its move-log
   entry and returns a fresh snapshot; the destination list and count refresh immediately.
   `↩` (R-57) continues to work alongside it.
 
@@ -624,7 +624,7 @@ Live evidence (production 8787):
 COUNT: 4 Tracks
 PREVIEW NAME: Blue Hour (mix).mp3 | PREVIEW EVENT: #11 track-preview · ...
 WAVEFORM READY: #13 waveform-ready · 1.5 s dekodiert
-PLAY ICON: ▶ (paused) | DISCARD: #16 tracks-moved · ... → BIN | count: 3 Tracks
+PLAY ICON: ▶ (paused) | DISCARD: #16 tracks-moved · ... → Trash | count: 3 Tracks
 UNDO BTNS: 1 | UNDO: #21 undo · ... · zurück an den Ursprung
 WRITE-DENIED: 0 | JS ERRORS: []
 ```
@@ -800,3 +800,27 @@ RED → GREEN loop measured in-browser: 161 px / `scrollWidth 338 > clientWidth 
 
 Loop: three viewport measurements per iteration; final state has
 `playerVisible=true` and no horizontal overflow everywhere.
+
+## UI-Shell / Kaltstart: 1-3-1 (evaluated, Option C)
+
+**Problem:** Traxer soll nach Beenden und Neustart ohne einen neuen Browser-Tab und ohne doppelte Audio-Kaltstarts weiterlaufen, ohne die Host-Dateisystem-Architektur oder die portablen Releases aufzugeben.
+
+| Option                                                   | Pro                                                                                                                                        | Contra                                                                                                                                                                                                                                  | Urteil           |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| A: Capacitor (iOS/Android) + zweites Desktop-Runtime     | Echte IPA/APK, eigener WebView-Prozess.                                                                                                    | Kein Windows/Linux-Installer aus Capacitor (dafür Electron/Tauri nötig); iOS-Sandbox verbietet `readdir` auf `/Volumes`, USB-Mounts, `rename`, `/usr/bin/trash`, `ffprobe`, `open -R`; WKWebView hat dieselbe WebAudio-Autoplay-Sperre. | **NEIN (YAGNI)** |
+| B: Native Desktop-Shell (Tauri/Electron) mit Bun-Sidecar | Echte `.msi`/`.dmg`/`.deb`, eigenes Fenster, Quit/Restart im Shell-Prozess; Host-Logik bleibt.                                             | Neue Toolchain, Signierung/Notarisierung, Sidecar-Lifecycle, CI für drei Plattformen — ein eigenes Projekt.                                                                                                                             | **P2**           |
+| C: Host-Architektur behalten, vorhandenen UI-Tab         | Kein neues Dependency; launchd + Dock-Quit bleiben; portable Bundles für macOS/Linux/Windows bleiben; Trash-Fallback deckt Nicht-macOS ab. | Unter der Haube bleibt der Systembrowser; Safari-Reuse braucht eigene AppleEvents-Freigabe.                                                                                                                                             | **JA**           |
+
+**Messungen vor der Entscheidung:** Drei `--app=<URL>`-Aufrufe an Chrome erzeugten 3 eigenständige Fenster (1 → 2 → 3); ein App-Modus allein löst den Zweitstart also nicht. Der Repro `scripts/verify-launch.sh` zeigte mit dem alten Launcher **1 / 2 / 3 Tabs** über drei Starts (RED). `open -a "Google Chrome" --args --app=…` öffnet bei laufendem Chrome gar kein Fenster.
+
+**Empfehlung:** C. Der Launcher aktiviert einen bereits offenen Traxer-Tab, lädt ihn gezielt neu (damit ein neu gestarteter Host-Server seinen `trackIndex` über den Workspace-Restore wieder aufbaut) und fällt nur zurück auf `open <URL>`, wenn kein Tab existiert. Das beseitigt die Tab-Flut und hält den Server-Lebenszyklus (cold restart nach Dock Quit) unverändert; der Client-Fix für gesperrte `AudioContext`s bleibt die Absicherung für echte Kaltstarts.
+
+**YAGNI-Urteil:** 3 verworfene Scopes — (1) Capacitor/iOS-Dateisystem-Provider, NEIN; (2) zweites Runtime für Desktop-Installer im selben Schritt, NEIN; (3) native IPC-Schicht für Audio/Quit, NEIN. **P2-Trigger:** (1) erst wenn ein iPad ohne Mac-Host echte lokale Dateien sortieren soll; (2) erst wenn signierte Installer von Nutzern verlangt werden; (3) erst wenn der Tab-Reuse im Live-Test doch noch Focus-/Autoplay-Probleme zeigt.
+
+**Anforderungen-Tally:** 73 User-Requirements + 6 non-functional = 79, unverändert; C benötigt keine neue R-ID.
+
+**Definition of Done:** Ein Dock-Klick aktiviert genau einen Tab (kein zweites Fenster); Dock Quit → 0 Launcher, 0 Server, Port 8787 frei; Kaltstart → Workspace wiederhergestellt (`/api/health` meldet `source != null`), ein Klick startet Audio; `npm run verify` EXIT 0; `bash -n` auf Launcher und `scripts/verify-launch.sh`; drei aufeinanderfolgende Starts ohne zweiten Server; README/STRATEGY-Zahlen aktualisiert.
+
+**GREEN-Beweis (v0.8.2):** `scripts/verify-launch.sh` meldet `1 / 1 / 1` Tab über drei Starts (Force Quit, Dock Quit, Kaltstart), `health.source=Deep House` nach dem Kaltstart, Port 8787 nach Dock Quit frei, `npm run verify` EXIT 0. Der Tab wird beim Reuse neu geladen, damit ein frischer Host-Server seinen `trackIndex` über den Workspace-Restore wieder aufbaut.
+
+**Implementation Plan:** 1) `APP_URL`-Konstante im Launcher, `healthy()` und `open` darauf umstellen. 2) `reuse_ui()` per AppleScript (Chrome, Safari-Best-Effort) — vorhandenen Tab per `set URL` neu laden, aktivieren, sonst `open`. 3) `scripts/verify-launch.sh` von RED nach GREEN führen. 4) `npm run verify` → `package_release.py` → `install.sh` → Live-Test (1/2/3 Starts, health.source, Audio). 5) README auf die tatsächliche Schale aktualisieren.

@@ -75,19 +75,24 @@ describe("http provider", () => {
 		expect(provider.id).toBe(ProviderId.Http);
 	});
 
-	it("moves a rejected track to a real BIN target", async () => {
+	it("moves a rejected track to the OS Trash", async () => {
 		const calls = stub({
 			receipts: [
-				{ trackId: "ino-1", from: "Rock/A.mp3", to: "BIN/A.mp3", provider: ProviderId.Http },
+				{
+					trackId: "ino-1",
+					from: "Rock/A.mp3",
+					to: "/Users/tim/.Trash/A.mp3",
+					provider: ProviderId.Http,
+				},
 			],
 			folder: null,
 			snapshot: { source: null, folders: [], tracks: [] },
 		});
 		const provider = createHttpProvider();
-		const result = await provider.moveToBin(makeTrack({ id: "ino-1" }));
-		expect(result.receipts[0]?.to).toContain("BIN/");
+		const result = await provider.trashTrack(makeTrack({ id: "ino-1" }));
+		expect(result.receipts[0]?.to).toContain("/.Trash/");
 		const body = JSON.parse(String(calls[0]?.init?.body ?? "{}"));
-		expect(body.target.kind).toBe(MoveTargetKind.Bin);
+		expect(body.target.kind).toBe(MoveTargetKind.Trash);
 		expect(body.trackIds).toEqual(["ino-1"]);
 	});
 

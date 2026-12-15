@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it } from "vitest";
 import fs from "node:fs/promises";
 import path from "node:path";
+import os from "node:os";
 import { BinFolderName, MoveTargetKind, ProviderId } from "../src/lib/enums";
+import { isInOsTrash } from "../src/lib/trash";
+import { isOsTrashAvailable } from "./trash";
 import { applyMove, undoMoves, type MoveContext } from "./move";
 import { cleanTempLibrary, makeTempLibrary } from "./test-helpers";
 import { walkLibrary } from "./walk";
@@ -21,29 +24,37 @@ async function context(): Promise<{ ctx: MoveContext; root: string }> {
 }
 
 describe("real filesystem moves", () => {
-	it("moves a rejected track into a real BIN directory and keeps its id", async () => {
+	it("moves a rejected track to the OS Trash or the marked BIN fallback", async () => {
 		const { ctx, root } = await context();
 		const track = ctx.walk.tracks.find((item) => item.name === "Intro.wav");
 		if (!track) throw new Error("fixture missing");
 		const result = await applyMove(ctx, {
 			trackIds: [track.id],
-			target: { kind: MoveTargetKind.Bin },
+			target: { kind: MoveTargetKind.Trash },
 		});
 		expect(result.receipts).toHaveLength(1);
-		expect(result.receipts[0]?.to).toContain(BinFolderName);
+		const destination = result.receipts[0]?.to ?? "";
 		expect(result.receipts[0]?.provider).toBe(ProviderId.Http);
-		await fs.access(path.join(root, BinFolderName, "Intro.wav"));
-		const after = ctx.walk.tracks.find((item) => item.id === track.id);
-		expect(after?.folderId).toBe(BinFolderName);
+		if (isOsTrashAvailable) {
+			expect(path.isAbsolute(destination)).toBe(true);
+			expect(isInOsTrash(destination, os.homedir(), "/Volumes")).toBe(true);
+			await expect(fs.access(path.join(root, BinFolderName))).rejects.toThrow();
+		} else {
+			// macOS ships `/usr/bin/trash`; other platforms use the marked BIN folder.
+			expect(path.isAbsolute(destination)).toBe(false);
+			await fs.access(path.resolve(root, destination));
+		}
+		await expect(fs.access(path.join(root, "Rock", "Intro.wav"))).rejects.toThrow();
+		await undoMoves(ctx, result.receipts);
 	});
 
-	it("undoes a move and restores the original path", async () => {
+	it("undoes a reject move and restores the original path", async () => {
 		const { ctx, root } = await context();
 		const track = ctx.walk.tracks.find((item) => item.name === "Intro.wav");
 		if (!track) throw new Error("fixture missing");
 		const moved = await applyMove(ctx, {
 			trackIds: [track.id],
-			target: { kind: MoveTargetKind.Bin },
+			target: { kind: MoveTargetKind.Trash },
 		});
 		await undoMoves(ctx, moved.receipts);
 		await fs.access(path.join(root, "Rock", "Intro.wav"));

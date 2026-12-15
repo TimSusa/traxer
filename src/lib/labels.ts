@@ -12,7 +12,7 @@ export const StatusLabel: Record<TrackStatus, string> = {
 	[TrackStatus.Unheard]: "Nicht gehört",
 	[TrackStatus.Heard]: "Gehört",
 	[TrackStatus.HeardPositive]: "Gehört · positiv",
-	[TrackStatus.HeardNegative]: "Gehört · BIN",
+	[TrackStatus.HeardNegative]: "Gehört · Papierkorb",
 };
 
 export const DecisionLabel: Record<Decision, string> = {
@@ -21,6 +21,6 @@ export const DecisionLabel: Record<Decision, string> = {
 };
 
 export const SwipeLabel: Record<SwipeDirection, string> = {
-	[SwipeDirection.Left]: "Nach links → BIN",
+	[SwipeDirection.Left]: "Nach links → Papierkorb",
 	[SwipeDirection.Right]: "Nach rechts → behalten",
 };

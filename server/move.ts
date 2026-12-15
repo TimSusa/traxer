@@ -2,7 +2,9 @@ import { constants as fsConstants } from "node:fs";
 import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { homedir } from "node:os";
 import { MoveTargetKind, ProviderId } from "../src/lib/enums.ts";
+import { isInOsTrash } from "../src/lib/trash.ts";
 import type {
 	FolderNode,
 	MovePlan,
@@ -12,7 +14,8 @@ import type {
 } from "../src/lib/types.ts";
 import { resolveReveal } from "../src/lib/reveal.ts";
 import { forgetMoveReceipts, recordMove } from "./move-log.ts";
-import { BIN_MARKER, BIN_NAME } from "./config.ts";
+import { BIN_MARKER, BIN_NAME, VOLUMES_DIR } from "./config.ts";
+import { tryTrashFiles } from "./trash.ts";
 import { listSources } from "./mounts.ts";
 import { insideRoot, snapshotFrom, walkLibrary, type WalkResult } from "./walk.ts";
 
@@ -69,7 +72,7 @@ async function resolveTarget(
 	target: MovePlan["target"],
 ): Promise<{ directory: string; folder: FolderNode | null }> {
 	const root = await fs.realpath(path.resolve(ctx.root));
-	if (target.kind === MoveTargetKind.Bin) {
+	if (target.kind === MoveTargetKind.Trash) {
 		await assertWritable(root);
 		const directory = path.join(root, BIN_NAME);
 		const marker = path.join(directory, BIN_MARKER);
@@ -176,8 +179,50 @@ export async function createFolder(
 	return { receipts: [], folder, snapshot: snapshotFrom(ctx.walk, ctx.source) };
 }
 
+/** One `trash` call for the whole batch; null means the OS Trash is unavailable. */
+async function trashTracks(
+	ctx: MoveContext,
+	trackIds: readonly string[],
+): Promise<MutationResult | null> {
+	const root = await fs.realpath(path.resolve(ctx.root));
+	const sources: string[] = [];
+	for (const trackId of trackIds) {
+		const source = ctx.walk.index.get(trackId);
+		if (!source) throw new Error(`Track nicht gefunden: ${trackId}`);
+		const realSource = await fs.realpath(source);
+		if (!insideRoot(root, realSource)) throw new Error("Quelldatei ausserhalb der Quelle");
+		sources.push(realSource);
+	}
+	const destinations = await tryTrashFiles(sources);
+	if (!destinations) return null;
+	const receipts: MoveReceipt[] = [];
+	for (let index = 0; index < sources.length; index += 1) {
+		const source = sources[index];
+		const destination = destinations[index];
+		const trackId = trackIds[index];
+		if (!source || !destination || !trackId) {
+			throw new Error("Papierkorb-Receipt unvollständig");
+		}
+		receipts.push({
+			trackId,
+			from: path.relative(root, source),
+			to: destination,
+			provider: ProviderId.Http,
+		});
+	}
+	recordMove(receipts, root);
+	ctx.walk = await walkLibrary(root, ctx.source);
+	return { receipts, folder: null, snapshot: snapshotFrom(ctx.walk, ctx.source) };
+}
+
 export async function applyMove(ctx: MoveContext, plan: MovePlan): Promise<MutationResult> {
 	if (plan.trackIds.length === 0) throw new Error("Keine Tracks ausgewählt");
+	// The marked BIN folder is only a visible fallback when the OS Trash is
+	// genuinely unavailable (older macOS / other platforms / failed trash call).
+	if (plan.target.kind === MoveTargetKind.Trash) {
+		const trashed = await trashTracks(ctx, plan.trackIds);
+		if (trashed) return trashed;
+	}
 	const { directory, folder } = await resolveTarget(ctx, plan.target);
 	const root = await fs.realpath(path.resolve(ctx.root));
 	const receipts: MoveReceipt[] = [];
@@ -211,11 +256,15 @@ export async function undoMoves(
 		let source = path.resolve(root, receipt.to);
 		const destination = path.resolve(root, receipt.from);
 		if (path.isAbsolute(receipt.to)) {
-			const sources = await listSources();
-			const roots = sources
-				.filter((node) => node.selectable && node.path.startsWith("/"))
-				.map((node) => node.path);
-			source = resolveReveal({ kind: "folder", path: receipt.to }, roots, new Map()).absolute;
+			if (isInOsTrash(receipt.to, homedir(), VOLUMES_DIR)) {
+				source = receipt.to;
+			} else {
+				const sources = await listSources();
+				const roots = sources
+					.filter((node) => node.selectable && node.path.startsWith("/"))
+					.map((node) => node.path);
+				source = resolveReveal({ kind: "folder", path: receipt.to }, roots, new Map()).absolute;
+			}
 		}
 		if (!insideRoot(root, source) && !path.isAbsolute(receipt.to)) {
 			throw new Error("Undo-Pfad ausserhalb der Quelle");
