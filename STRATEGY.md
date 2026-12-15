@@ -126,7 +126,7 @@ undo; traversal rejected; all gates green; real-FS evidence on disk. **MET.**
 
 ## 6. YAGNI verdict — explicit tally
 
-Counted: **72 user requirements + 6 non-functional = 78**. P1 covers **72/72** and **6/6**
+Counted: **73 user requirements + 6 non-functional = 79**. P1 covers **73/73** and **6/6**
 with real filesystem data. **0 dropped. 18 YAGNI items rejected** (12 product scopes +
 5 discarded implementation options in 8b/8c + frequency-selective controls, deliberately
 not built). **5 decisions recorded (4 resolved, 1 open); only OD-5 is shown in the GUI.
@@ -788,3 +788,15 @@ Verified: before Quit `health=200`, 1 launcher, 1 server → SIGTERM → `health
 
 RED → GREEN loop measured in-browser: 161 px / `scrollWidth 338 > clientWidth 143`
 → 647 px / `scrollWidth 629 == clientWidth 629`.
+
+## R-73: liquid layout, no fixed layout pixel widths (evaluated)
+
+| Option                                                                         | Verdict             | Why                                                                                                                                                       |
+| ------------------------------------------------------------------------------ | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fr`/`%`/`vw`/`dvh` for workspace, top split, modals, dialogs                  | **JA**              | Adapts to any viewport; measured `overflowX=0` at 1648/768/390 px.                                                                                        |
+| Keep `280px` sidebar / `minmax(220px, …)` target panel / fixed table min-width | **NEIN**            | Rigid on mobile; also caused the source path to collapse to 18 px.                                                                                        |
+| Responsive overrides at the END of the stylesheet                              | **JA**              | Falsified the first attempt: earlier media rules lost the cascade to `.sidebar{max-height:100%}` and `.content-main{min-height:52vh}`, hiding the player. |
+| px for icons, touch targets and resizable table columns                        | **JA (deliberate)** | Touch targets need a stable size; table column widths are a user-facing drag feature and scroll horizontally on narrow screens.                           |
+
+Loop: three viewport measurements per iteration; final state has
+`playerVisible=true` and no horizontal overflow everywhere.

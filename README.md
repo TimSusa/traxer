@@ -202,9 +202,9 @@ shared between server and client.
 | Biome            | 90 files, 0 errors / 0 warnings                        |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
 | Tests            | 30 test files / 115 tests (real temporary filesystems) |
-| Production build | 184.95 kB JS (gzip 61.19 kB)                           |
+| Production build | 184.96 kB JS (gzip 61.19 kB)                           |
 | TDD replay       | 29 modules, 29 RED / 29 GREEN                          |
-| Requirements     | 72 user requirements + 6 non-functional                |
+| Requirements     | 73 user requirements + 6 non-functional                |
 
 Evidence: `verification/tdd-transcript.txt`, `verification/p1-evidence.md`,
 `STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
@@ -381,3 +381,17 @@ Der aktuelle Quellpfad im Kopf der Übersichtsliste nutzt per Flexbox den
 `flex: 0 0 auto`. Dadurch wird der Pfad nicht mehr künstlich auf 60 % der
 Kopfzeile begrenzt oder mit `…` abgeschnitten; der volle Pfad steht zusätzlich
 als Tooltip (`title`) bereit und bleibt wie bisher markier/kopierbar.
+
+## Flüssiges Layout (Desktop, iPad, Mobile)
+
+Die Haupt-Layout-Container nutzen **ausschliesslich proportionale Grössen**:
+`.workspace` ist `grid-template-columns: minmax(0, 1fr) minmax(0, 4fr)` (Sidebar ~20 %),
+`.content-top` `minmax(0, 2.2fr) minmax(0, 0.8fr)`, die App-Höhe `100dvh`.
+Responsive Overrides stehen am Ende des Stylesheets und schalten bei 1100 px
+auf engere Proportionen, bei 780 px auf eine Spalte mit eigener Pfadzeile,
+kleiner Sidebar und sichtbarem Player um. Feste Pixel bleiben nur dort, wo sie
+hingehören: Icon-/Touch-Target-Grössen und die bewusst per Drag ziehbaren
+Tabellenspalten (mit horizontalem Scroll auf schmalen Displays).
+
+Verifiziert bei 1648×900, 768×1024 und 390×844: kein horizontaler Overflow,
+Player auf allen drei Grössen sichtbar, Pfad auf Desktop/iPad vollständig.
