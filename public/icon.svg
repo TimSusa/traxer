@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Traxer logo">
+  <title>Traxer</title>
+  <rect width="512" height="512" rx="112" fill="#0b111b"/>
+  <circle cx="256" cy="256" r="192" fill="none" stroke="#5ce1b9" stroke-width="34"/>
+  <path d="M154 186h204v34H290v118h-34V220H154z" fill="#f0f6fc"/>
+</svg>

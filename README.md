@@ -231,3 +231,35 @@ destination preview, per-item undo, column resize and persistence with
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Releases & installation
+
+Every push to `main` runs `.github/workflows/release.yml`: `npm run verify`, then
+the next **SemVer** tag is derived from `v*` tags and conventional commits
+(`feat:` → minor, `fix:`/`chore:` → patch, `BREAKING CHANGE` → major), a grouped
+**changelog** is generated and a GitHub Release is published with downloadable
+archives:
+
+| Archive                                  | For                                        |
+| ---------------------------------------- | ------------------------------------------ |
+| `traxer-<version>-macos.zip`             | macOS — double-click `start-mac.command`   |
+| `traxer-<version>-windows.zip`           | Windows — double-click `start-windows.bat` |
+| `traxer-<version>-linux.tar.gz` / `.zip` | Linux — run `start-linux.sh`               |
+| `traxer-<version>-all.zip`               | Any platform — all launchers included      |
+
+These are **portable bundles**: no system-wide installer, no signing, no admin
+rights. They contain the built `dist/`, the TypeScript host server and a launcher
+that starts it on port 8787 and opens the browser. **Bun 1.3+** (macOS, Linux,
+Windows) is the only runtime requirement. Generated locally with
+`python3 scripts/package_release.py <version>`.
+
+### iPad / mobile
+
+Traxer ships a PWA manifest and icons (`public/`). On the iPad, open Safari on
+the same network as the host, go to `http://<host-lan-ip>:8787` and use
+**Share → Add to Home Screen** — it then launches as a standalone app. The host
+must keep running; the iPad is a remote control, so the music never leaves the
+host machine.
+
+`open -R` is used for "Reveal in Finder" on macOS, `explorer /select,` on Windows
+and `xdg-open` on Linux (`revealInvocation()`).

@@ -669,3 +669,25 @@ STATUS AFTER UNDO: Gehört | JS ERRORS: []
 
 Final gates: Biome 0/0, typecheck 0/0, 27 test files / 106 tests, build 173.41 kB
 (gzip 57.81 kB), replay 26 modules / 26 RED / 26 GREEN. Nothing committed.
+
+## Release & distribution strategy (evaluated, R-64)
+
+Requirements: installers downloadable from GitHub, automatic SemVer release + changelog
+on every push to `main`, Windows/macOS/Linux desktop, and something installable for
+mobile/iPad.
+
+| Option                                                                                            | Verdict                            | Why                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Electron / Tauri native desktop installer                                                         | **NEIN (YAGNI)**                   | Adds 100+ MB, code signing, notarization and a second runtime. Traxer is deliberately a host server + browser UI: the music stays on the host, the iPad is a remote control. A wrapper would duplicate the server and solve nothing. |
+| Native `.ipa` / `.apk` installer for iPad                                                         | **NEIN (technisch nicht möglich)** | iOS allows App Store, TestFlight or MDM only — no side-loadable installer without a paid developer account and signing. The browser UI already runs on iPad.                                                                         |
+| Portable release bundles (Bun runtime + start scripts), one archive per OS                        | **JA**                             | One small archive, double-click starts the host and opens the browser. Works on macOS, Linux and Windows with Bun 1.3+, no signing. This is the installer.                                                                           |
+| PWA / "Add to Home Screen" for iPad and mobile                                                    | **JA**                             | `manifest.webmanifest` + `apple-touch-icon` + existing `apple-mobile-web-app-capable` meta. Safari installs it as a standalone app; the host is reached over LAN. This is the mobile installation path.                              |
+| GitHub Actions release on push to `main`: next SemVer tag, generated changelog, attached archives | **JA**                             | Uses only `GITHUB_TOKEN`. No commit back to `main` (avoids an infinite release loop); the tag is created through the release API.                                                                                                    |
+| Auto-update / Sparkle / signed binaries                                                           | **NEIN (YAGNI, P2)**               | No update channel needed while the app is a local LAN tool; re-download is enough.                                                                                                                                                   |
+
+Chosen pipeline: `scripts/package-release.sh` produces `traxer-<semver>-macos.zip`,
+`-linux.tar.gz` and `-windows.zip` (same payload, OS-specific launcher), the workflow
+runs `npm run verify`, computes the next version from `v*` tags and conventional
+commits, renders a grouped changelog and publishes with `gh release create`.
+`public/` ships the PWA manifest and generated icons so no build-time icon generator
+is needed in CI.

@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-main
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify (Biome, typecheck, tests, build)
+        run: npm run verify
+
+      - name: Compute SemVer and changelog
+        id: version
+        run: |
+          git fetch --tags --force
+          VERSION=$(python3 scripts/next_version.py)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Build portable release bundles
+        run: python3 scripts/package_release.py "${{ steps.version.outputs.version }}"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "v${{ steps.version.outputs.version }}" \
+            release-artifacts/traxer-*.zip release-artifacts/traxer-*.tar.gz \
+            --title "Traxer v${{ steps.version.outputs.version }}" \
+            --notes-file CHANGELOG.md \
+            --target "$GITHUB_SHA"

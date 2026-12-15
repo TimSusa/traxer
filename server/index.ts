@@ -13,7 +13,7 @@ import type {
 	ScanTicket,
 	SourceInfo,
 } from "../src/lib/types.ts";
-import { revealArgs, resolveReveal } from "../src/lib/reveal.ts";
+import { revealInvocation, resolveReveal } from "../src/lib/reveal.ts";
 import {
 	API_HOST,
 	API_PORT,
@@ -334,7 +334,12 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 				.map((node) => node.path);
 			const resolution = resolveReveal(target, roots, trackIndex);
 			await fs.stat(resolution.absolute);
-			await run("open", [...revealArgs(resolution)]);
+			await run(
+				...(() => {
+					const invocation = revealInvocation(resolution, process.platform);
+					return [invocation.command, [...invocation.args]] as const;
+				})(),
+			);
 			sendJson(res, 200, { path: resolution.absolute, kind: resolution.kind });
 			return;
 		}

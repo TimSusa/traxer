@@ -35,3 +35,17 @@ export function revealArgs(resolution: RevealResolution): readonly string[] {
 	if (resolution.kind === "file") return ["-R", resolution.absolute];
 	return [resolution.absolute];
 }
+
+/** OS-specific command for "Reveal in Finder / Explorer / file manager". */
+export function revealInvocation(
+	resolution: RevealResolution,
+	platform: string,
+): { readonly command: string; readonly args: readonly string[] } {
+	if (platform === "win32") {
+		return { command: "explorer", args: [`/select,${resolution.absolute}`] };
+	}
+	if (platform === "darwin") {
+		return { command: "open", args: revealArgs(resolution) };
+	}
+	return { command: "xdg-open", args: [resolution.absolute] };
+}
