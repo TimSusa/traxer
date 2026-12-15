@@ -30,6 +30,7 @@ describe("workspace persistence", () => {
 				targets: ["/Volumes/Pioneer/Sorted/A", "/Volumes/Pioneer/Sorted/B"],
 				expandedSources: ["host", "group-local", "dir:/Volumes/Pioneer"],
 				expandedTargets: ["/Volumes/Pioneer/Sorted/A"],
+				favorites: ["/Volumes/Pioneer/House"],
 			},
 			storage,
 		);
@@ -39,6 +40,7 @@ describe("workspace persistence", () => {
 			targets: ["/Volumes/Pioneer/Sorted/A", "/Volumes/Pioneer/Sorted/B"],
 			expandedSources: ["host", "group-local", "dir:/Volumes/Pioneer"],
 			expandedTargets: ["/Volumes/Pioneer/Sorted/A"],
+			favorites: ["/Volumes/Pioneer/House"],
 		});
 	});
 	it("starts empty and tolerates corrupt, partial and legacy data", () => {
@@ -53,6 +55,7 @@ describe("workspace persistence", () => {
 			targets: [],
 			expandedSources: ["host"],
 			expandedTargets: [],
+			favorites: [],
 		});
 		storage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify({ targetPath: "/legacy" }));
 		expect(loadWorkspaceState(storage).targets).toEqual(["/legacy"]);
@@ -67,6 +70,7 @@ describe("workspace persistence", () => {
 					targets: [],
 					expandedSources: ["host"],
 					expandedTargets: [],
+					favorites: [],
 				},
 				null,
 			),

@@ -121,6 +121,10 @@ export interface MoveOrigin {
 	readonly toAbsolute: string;
 }
 
+export interface FavoriteStatusResult {
+	readonly statuses: Record<string, boolean>;
+}
+
 export interface FolderTrack {
 	readonly name: string;
 	readonly sizeBytes: number;
@@ -176,6 +180,7 @@ export interface SourceProvider {
 	organize(draft: OrganizeDraft, trackIds: readonly string[]): Promise<OrganizeResult>;
 	folderInfo(path: string): Promise<FolderInfo>;
 	restoreFile(origin: MoveOrigin): Promise<RestoreFileResult>;
+	favoriteStatus(paths: readonly string[]): Promise<FavoriteStatusResult>;
 	discardFile(folderPath: string, name: string): Promise<DiscardFileResult>;
 	duration(trackId: string): Promise<DurationResult>;
 	createFolder(parentFolderId: string, name: string, parentPath?: string): Promise<MutationResult>;

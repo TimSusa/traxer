@@ -126,7 +126,7 @@ undo; traversal rejected; all gates green; real-FS evidence on disk. **MET.**
 
 ## 6. YAGNI verdict — explicit tally
 
-Counted: **66 user requirements + 6 non-functional = 72**. P1 covers **66/66** and **6/6**
+Counted: **67 user requirements + 6 non-functional = 73**. P1 covers **67/67** and **6/6**
 with real filesystem data. **0 dropped. 18 YAGNI items rejected** (12 product scopes +
 5 discarded implementation options in 8b/8c + frequency-selective controls, deliberately
 not built). **5 decisions recorded (4 resolved, 1 open); only OD-5 is shown in the GUI.
@@ -718,3 +718,12 @@ only packages it. `scripts/package_release.py` writes the SemVer into
 
 `scripts/install.sh` validates macOS + Bun, removes quarantine and lints the plist;
 `scripts/dock.sh` is idempotent. Both are driven by the Makefile.
+
+## R-67: source favourites (evaluated)
+
+| Option                                                                             | Verdict          | Why                                                                                                                                              |
+| ---------------------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Star button in every selectable tree row + "Als Favorit / entfernen" context entry | **JA**           | One pure `toggleFavorite()` drives all three surfaces (star, menu, panel remove), so touch and mouse stay in sync.                               |
+| `favorites` in the persisted workspace                                             | **JA**           | Restored with source/destinations/expanded state on reload.                                                                                      |
+| Batched `POST /api/favorite-status` with root confinement                          | **JA**           | One request for all favourites; a missing mount yields `false` instead of an error, never revealing arbitrary paths.                             |
+| Permanent polling interval                                                         | **NEIN (YAGNI)** | Check on load, after source refresh and on the explicit `↻` button is sufficient; a timer would add constant background traffic with no benefit. |

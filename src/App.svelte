@@ -2,6 +2,7 @@
 import { onMount } from "svelte";
 import DeferredPanel from "./lib/components/DeferredPanel.svelte";
 import EventLogPanel from "./lib/components/EventLogPanel.svelte";
+import FavoritesPanel from "./lib/components/FavoritesPanel.svelte";
 import OrganizeDialog from "./lib/components/OrganizeDialog.svelte";
 import OrganizeMenu from "./lib/components/OrganizeMenu.svelte";
 import SourceList from "./lib/components/SourceList.svelte";
@@ -47,6 +48,7 @@ import { EMPTY_SCAN_PROGRESS } from "./lib/scan-progress";
 import { clampVolume, volumePercent } from "./lib/player-state";
 import { tracksInFolder } from "./lib/tree";
 import { fileNameFromPath, mediaUrlForPath } from "./lib/preview";
+import { isFavorite, toggleFavorite } from "./lib/favorites";
 import { resolveTargetChoice } from "./lib/target-folders";
 import { loadWorkspaceState, saveWorkspaceState } from "./lib/workspace-state";
 import type {
@@ -106,6 +108,9 @@ let targetFolderPath: string | null = $state(null);
 let movedTrackIds: readonly string[] = $state([]);
 let moveGroups: MoveReceipt[][] = $state([]);
 let targetChoiceTrack: Track | null = $state(null);
+let favorites: readonly string[] = $state([]);
+let favoriteAvailability: Record<string, boolean> = $state({});
+let menuFavoritePath: string | null = $state(null);
 let pendingPlayId: string | null = $state(null);
 let previewPath: string | null = $state(null);
 let previewUrl: string | null = $state(null);
@@ -238,6 +243,7 @@ function selectTrack(index: number): void {
 async function loadSources(): Promise<void> {
 	try {
 		sources = await provider.listSources();
+		void checkFavorites();
 		emit(
 			EventKind.SourceConnected,
 			`${sources.filter((node) => node.selectable).length} Quellen am Host gemountet`,
@@ -598,6 +604,7 @@ function openRowMenu(x: number, y: number, track: Track): void {
 
 function openSourceMenu(node: SourceNode, x: number, y: number): void {
 	revealTarget = { kind: "folder", path: node.path };
+	menuFavoritePath = node.selectable && node.path ? node.path : null;
 	menuFromSource = true;
 	menu = {
 		x: Math.max(8, Math.min(x, window.innerWidth - 220)),
@@ -814,6 +821,33 @@ async function submitOrganize(draft: OrganizeDraft): Promise<void> {
 	}
 }
 
+async function checkFavorites(): Promise<void> {
+	if (favorites.length === 0) {
+		favoriteAvailability = {};
+		return;
+	}
+	try {
+		const result = await provider.favoriteStatus(favorites);
+		favoriteAvailability = result.statuses;
+		emit(EventKind.FavoritesChecked, `${favorites.length} Favoriten geprüft`);
+	} catch (error) {
+		sourceError = error instanceof Error ? error.message : String(error);
+	}
+}
+
+function toggleFavoritePath(folderPath: string): void {
+	const removed = isFavorite(favorites, folderPath);
+	favorites = toggleFavorite(favorites, folderPath);
+	persistWorkspace();
+	emit(removed ? EventKind.FavoriteRemoved : EventKind.FavoriteAdded, folderPath);
+	void checkFavorites();
+}
+
+function selectFavorite(folderPath: string): void {
+	if (favoriteAvailability[folderPath] === false) return;
+	void chooseSource({ path: folderPath });
+}
+
 function persistWorkspace(): void {
 	saveWorkspaceState({
 		sourcePath: source?.path ?? null,
@@ -821,6 +855,7 @@ function persistWorkspace(): void {
 		targets: chosenTargets,
 		expandedSources: expandedSourceIds,
 		expandedTargets,
+		favorites,
 	});
 }
 
@@ -849,7 +884,9 @@ async function restoreWorkspace(): Promise<void> {
 	expandedSourceIds = [...new Set(["host", ...saved.expandedSources])];
 	restoreSourcePath = saved.sourcePath;
 	targetFolderPath = saved.targetPath ?? saved.targets[0] ?? null;
+	favorites = saved.favorites;
 	void refreshFolderInfo();
+	void checkFavorites();
 	if (saved.targets.length > 0 || saved.sourcePath) {
 		emit(EventKind.WorkspaceRestored, `${saved.sourcePath ?? "—"} · ${saved.targets.length} Ziele`);
 		persistWorkspace();
@@ -920,8 +957,17 @@ onMount(() => void loadSources().then(restoreWorkspace));
 			initialExpanded={expandedSourceIds}
 			restorePath={restoreSourcePath}
 			onExpandedChange={onExpandedSourcesChange}
-					onError={(message) => (sourceError = message)}
-				/>
+				{favorites}
+				onToggleFavorite={(node) => toggleFavoritePath(node.path)}
+				onError={(message) => (sourceError = message)}
+			/>
+			<FavoritesPanel
+				{favorites}
+				availability={favoriteAvailability}
+				onSelect={selectFavorite}
+				onRemove={(folderPath) => toggleFavoritePath(folderPath)}
+				onRefresh={() => void checkFavorites()}
+			/>
 			</aside>
 		{/if}
 
@@ -1021,6 +1067,9 @@ onMount(() => void loadSources().then(restoreWorkspace));
 			count={menu.count}
 			showOrganize={!menuFromSource}
 			targetLabel={targetFolderPath}
+			favoritePath={menuFromSource ? menuFavoritePath : null}
+			favoriteActive={menuFavoritePath ? isFavorite(favorites, menuFavoritePath) : false}
+			onToggleFavorite={() => menuFavoritePath && toggleFavoritePath(menuFavoritePath)}
 			onChoose={chooseOrganize}
 			onMoveToTarget={() => void moveTracksTo([...selectedIds])}
 			onReveal={revealInFinder}

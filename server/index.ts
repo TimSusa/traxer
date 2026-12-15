@@ -278,6 +278,30 @@ async function handle(req: IncomingMessage, res: ServerResponse): Promise<void> 
 			}
 			return;
 		}
+		if (pathname === "/api/favorite-status" && req.method === "POST") {
+			const body = await readJson<{ paths: readonly string[] }>(req);
+			const sources = await listSources();
+			const roots = [
+				...MEDIA_ROOTS,
+				...sources
+					.filter((node) => node.selectable && node.path.startsWith("/"))
+					.map((node) => node.path),
+			];
+			const statuses: Record<string, boolean> = {};
+			for (const folderPath of (body.paths ?? []).slice(0, 100)) {
+				let available = false;
+				try {
+					if (roots.some((root) => insideRoot(root, folderPath))) {
+						available = (await fs.stat(folderPath)).isDirectory();
+					}
+				} catch {
+					available = false; // e.g. the USB volume was unplugged
+				}
+				statuses[folderPath] = available;
+			}
+			sendJson(res, 200, { statuses });
+			return;
+		}
 		if (pathname === "/api/duration") {
 			const id = url.searchParams.get("id") ?? "";
 			const absolute = trackIndex.get(id);

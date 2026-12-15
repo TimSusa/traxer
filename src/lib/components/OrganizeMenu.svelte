@@ -7,6 +7,9 @@ let {
 	count,
 	showOrganize,
 	targetLabel,
+	favoritePath,
+	favoriteActive,
+	onToggleFavorite,
 	onChoose,
 	onMoveToTarget,
 	onReveal,
@@ -17,6 +20,9 @@ let {
 	count: number;
 	showOrganize: boolean;
 	targetLabel: string | null;
+	favoritePath: string | null;
+	favoriteActive: boolean;
+	onToggleFavorite: () => void;
 	onChoose: (mode: OrganizeMode) => void;
 	onMoveToTarget: () => void;
 	onReveal: () => void;
@@ -76,6 +82,18 @@ function onKeydown(event: KeyboardEvent): void {
 		>
 			<span>In gewählten Zielordner verschieben</span>
 			<small>{targetLabel}</small>
+		</button>
+	{/if}
+	{#if favoritePath}
+		<button
+			type="button"
+			class="context-item"
+			role="menuitem"
+			data-testid="menu-favorite"
+			onclick={onToggleFavorite}
+		>
+			<span>{favoriteActive ? "☆ Favorit entfernen" : "★ Als Favorit hinzufügen"}</span>
+			<small>{favoritePath}</small>
 		</button>
 	{/if}
 	<button

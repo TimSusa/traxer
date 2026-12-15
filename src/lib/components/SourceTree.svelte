@@ -15,6 +15,8 @@ let {
 	title = "",
 	initialExpanded = ["host"],
 	restorePath = null,
+	favorites = [],
+	onToggleFavorite,
 	onExpandedChange,
 	onBrowse,
 	onSearch,
@@ -30,6 +32,8 @@ let {
 	title?: string;
 	initialExpanded?: readonly string[];
 	restorePath?: string | null | undefined;
+	favorites?: readonly string[] | undefined;
+	onToggleFavorite?: ((node: SourceNode) => void) | undefined;
 	onExpandedChange?: ((ids: readonly string[]) => void) | undefined;
 	onBrowse: (node: SourceNode) => Promise<readonly SourceNode[]>;
 	onSearch: (node: SourceNode, query: string) => Promise<readonly SourceNode[]>;
@@ -254,6 +258,17 @@ $effect(() => {
 				>{row.node.name}</button>
 			{:else}
 				<span class="tree-name tree-name--static">{row.node.name}</span>
+			{/if}
+			{#if onToggleFavorite && row.node.selectable && row.node.path}
+				<button
+					type="button"
+					class="tree-fav"
+					class:is-fav={favorites.includes(row.node.path)}
+					title={favorites.includes(row.node.path) ? "Favorit entfernen" : "Als Favorit hinzufügen"}
+					aria-label={`${row.node.name} als Favorit`}
+					data-testid={`${testId}-fav-${row.node.id}`}
+					onclick={() => onToggleFavorite?.(row.node)}
+				>{favorites.includes(row.node.path) ? "★" : "☆"}</button>
 			{/if}
 			{#if !compact}
 				<span class="tree-badge">{SourceNodeKindLabel[row.node.kind]}</span>

@@ -9,6 +9,8 @@ export interface WorkspaceState {
 	readonly expandedSources: readonly string[];
 	/** Destination folders expanded to show their tracks; default: all collapsed. */
 	readonly expandedTargets: readonly string[];
+	/** Starred source folders, checked for availability on load. */
+	readonly favorites: readonly string[];
 }
 
 export const EMPTY_WORKSPACE: WorkspaceState = {
@@ -17,6 +19,7 @@ export const EMPTY_WORKSPACE: WorkspaceState = {
 	targets: [],
 	expandedSources: ["host"],
 	expandedTargets: [],
+	favorites: [],
 };
 
 function browserStorage(): Storage | null {
@@ -46,7 +49,10 @@ export function loadWorkspaceState(storage: Storage | null = browserStorage()): 
 		const expandedTargets = Array.isArray(parsed.expandedTargets)
 			? parsed.expandedTargets.filter((entry): entry is string => typeof entry === "string")
 			: [];
-		return { sourcePath, targetPath, targets, expandedSources, expandedTargets };
+		const favorites = Array.isArray(parsed.favorites)
+			? parsed.favorites.filter((entry): entry is string => typeof entry === "string")
+			: [];
+		return { sourcePath, targetPath, targets, expandedSources, expandedTargets, favorites };
 	} catch {
 		return EMPTY_WORKSPACE;
 	}

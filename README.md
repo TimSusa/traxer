@@ -201,10 +201,10 @@ shared between server and client.
 | ---------------- | ------------------------------------------------------ |
 | Biome            | 90 files, 0 errors / 0 warnings                        |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
-| Tests            | 27 test files / 107 tests (real temporary filesystems) |
-| Production build | 173.44 kB JS (gzip 57.83 kB)                           |
-| TDD replay       | 26 modules, 26 RED / 26 GREEN                          |
-| Requirements     | 66 user requirements + 6 non-functional                |
+| Tests            | 28 test files / 109 tests (real temporary filesystems) |
+| Production build | 177.38 kB JS (gzip 58.94 kB)                           |
+| TDD replay       | 27 modules, 27 RED / 27 GREEN                          |
+| Requirements     | 67 user requirements + 6 non-functional                |
 
 Evidence: `verification/tdd-transcript.txt`, `verification/p1-evidence.md`,
 `STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
@@ -303,3 +303,18 @@ portable bundles from the release. **Bun 1.3+** is required. Useful overrides:
 `make install` removes the download quarantine, makes the launcher executable,
 validates the `Info.plist` and derives the app version from the latest `v*` tag
 (falling back to `package.json`). The Dock target never adds a duplicate entry.
+
+## Favoriten für Datenquellen
+
+- Klick auf den **Stern** im Datenquellen-Baum (touch-freundlich für das iPad) oder
+  **Rechtsklick → „Als Favorit hinzufügen" / „Favorit entfernen"**. Der Stern und der
+  Kontextmenü-Eintrag toggeln denselben Zustand; ein eigener `✕` im Favoriten-Panel
+  entfernt ebenfalls.
+- Favoriten werden zusammen mit dem Workspace in `localStorage` persistiert und beim
+  nächsten Laden wiederhergestellt.
+- Das **Favoriten-Panel** in der Sidebar zeigt pro Ordner, ob er noch **verfügbar** ist.
+  `POST /api/favorite-status` prüft alle Pfade in einem Rutsch gegen die erlaubten
+  Mount-Roots; ist z.B. die USB-Platte abgezogen, wird der Eintrag rot
+  („nicht verfügbar") und lässt sich nicht mehr auswählen.
+- Geprüft wird beim App-Start, nach jedem Quellen-Refresh und über den `↻`-Button im
+  Panel — kein dauerhaftes Hintergrund-Polling.

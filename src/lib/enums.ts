@@ -75,6 +75,9 @@ export const EventKind = {
 	TrackHeard: "track-heard",
 	PathCopied: "path-copied",
 	TrackPreview: "track-preview",
+	FavoriteAdded: "favorite-added",
+	FavoriteRemoved: "favorite-removed",
+	FavoritesChecked: "favorites-checked",
 	TargetFolderSelected: "target-folder-selected",
 	TrackDropped: "track-dropped",
 	WaveformReady: "waveform-ready",
@@ -158,6 +161,7 @@ export const Requirement = {
 	R64: "R-64",
 	R65: "R-65",
 	R66: "R-66",
+	R67: "R-67",
 } as const;
 export type Requirement = (typeof Requirement)[keyof typeof Requirement];
 

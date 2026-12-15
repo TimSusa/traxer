@@ -12,6 +12,8 @@ let {
 	onSourceMenu,
 	initialExpanded = ["host"],
 	restorePath = null,
+	favorites = [],
+	onToggleFavorite,
 	onExpandedChange,
 }: {
 	sources: readonly SourceNode[];
@@ -23,6 +25,8 @@ let {
 	onSourceMenu: (node: SourceNode, x: number, y: number) => void;
 	initialExpanded?: readonly string[] | undefined;
 	restorePath?: string | null | undefined;
+	favorites?: readonly string[] | undefined;
+	onToggleFavorite?: ((node: SourceNode) => void) | undefined;
 	onExpandedChange?: ((ids: readonly string[]) => void) | undefined;
 } = $props();
 
@@ -48,6 +52,8 @@ export function activateFocused(): void {
 		title="Datenquellen"
 		{initialExpanded}
 		{restorePath}
+		{favorites}
+		{onToggleFavorite}
 		{onExpandedChange}
 		{onBrowse}
 		{onSearch}

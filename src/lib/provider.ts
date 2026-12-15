@@ -4,6 +4,7 @@ import type {
 	AudioSource,
 	BrowseResult,
 	DiscardFileResult,
+	FavoriteStatusResult,
 	DurationResult,
 	FolderInfo,
 	MoveOrigin,
@@ -134,6 +135,9 @@ export function createHttpProvider(): SourceProvider {
 		},
 		discardFile(folderPath: string, name: string): Promise<DiscardFileResult> {
 			return post<DiscardFileResult>("/discard-file", { folderPath, name });
+		},
+		favoriteStatus(paths: readonly string[]): Promise<FavoriteStatusResult> {
+			return post<FavoriteStatusResult>("/favorite-status", { paths });
 		},
 		restoreFile(origin: MoveOrigin): Promise<RestoreFileResult> {
 			return post<RestoreFileResult>("/restore-file", origin);
