@@ -126,7 +126,7 @@ undo; traversal rejected; all gates green; real-FS evidence on disk. **MET.**
 
 ## 6. YAGNI verdict — explicit tally
 
-Counted: **70 user requirements + 6 non-functional = 76**. P1 covers **70/70** and **6/6**
+Counted: **71 user requirements + 6 non-functional = 77**. P1 covers **71/71** and **6/6**
 with real filesystem data. **0 dropped. 18 YAGNI items rejected** (12 product scopes +
 5 discarded implementation options in 8b/8c + frequency-selective controls, deliberately
 not built). **5 decisions recorded (4 resolved, 1 open); only OD-5 is shown in the GUI.
@@ -761,3 +761,18 @@ Verified loop: stop → 0 servers / port free → 4 consecutive launches → alw
 | `localStorage` only                                                               | **NEIN** | Bound to one browser profile and lost on profile change. Kept as offline fallback.                                            |
 | `cancelAllScans()` on `SIGTERM`                                                   | **JA**   | `startScan()` uses real `worker_threads`; they must not outlive the HTTP server.                                              |
 | Delete state on `uninstall`                                                       | **NEIN** | User data must not be destroyed by a reinstall cycle.                                                                         |
+
+## R-71: explicit Dock Quit (evaluated)
+
+| Option                                                        | Verdict          | Why                                                                                                                                                                                         |
+| ------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Resident launcher + `quit_app()` trap on SIGTERM/INT/HUP/EXIT | **JA**           | Only a running app gets "Beenden" in the Dock menu. The trap runs the single `stop.sh` path (server, `cancelAllScans()`, orphans, port) and exits the app; the next click is a cold start.  |
+| Keep the short-lived starter                                  | **NEIN**         | No running process → macOS offers no Quit entry; that was the reported symptom.                                                                                                             |
+| `sleep & wait` instead of a foreground `sleep`                | **JA**           | A foreground `sleep` child delays Bash traps by up to 30 s; `wait` is interrupted by signals immediately. Measured: Quit takes ~2 s, not 30 s.                                              |
+| AppleScript stay-open applet / native `NSApplicationDelegate` | **NEIN (YAGNI)** | Would answer `quit` AppleEvents and could handle `reopen`, but needs `osacompile`/Xcode on macOS and breaks the Linux CI bundle. The SIGTERM path covers the Dock menu for a non-Cocoa app. |
+| `make stop` also kills the launcher                           | **NEIN**         | `stop.sh` is called from inside `quit_app()`; self-termination would bypass the clean exit. Dock Quit is the one defined full-shutdown path.                                                |
+
+Verified: before Quit `health=200`, 1 launcher, 1 server → SIGTERM → `health=0`,
+0 launchers, 0 servers, port free, log `traxer api stopped` +
+`Traxer: App beendet — Host-Server und Worker gestoppt` → click → `health=200`,
+1/1, workspace + favourites + locale restored.

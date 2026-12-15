@@ -30,6 +30,11 @@ if [ ! -d "$SRC" ]; then
 fi
 
 mkdir -p "$PREFIX"
+# A running .app launcher must not survive the bundle replacement. Its quit
+# handler stops the host server, so this also cleans up any old version.
+for pid in $(pgrep -f 'Traxer.app/Contents/MacOS/traxer' || true); do
+  kill -TERM "$pid" 2>/dev/null || true
+done
 # An update must not leave an old server holding port 8787.
 bash "$(dirname "$0")/stop.sh" || true
 DEST="$PREFIX/Traxer.app"

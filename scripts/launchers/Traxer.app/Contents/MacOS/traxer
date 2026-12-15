@@ -67,3 +67,22 @@ if [ "$READY" -ne 1 ]; then
 fi
 
 open "http://127.0.0.1:8787"
+
+# Stay alive: macOS only offers "Beenden" in the Dock menu for a running app.
+# On Quit (Dock menu / SIGTERM) run the one stop path, then exit ourselves.
+SLEEP_PID=""
+quit_app() {
+  trap - EXIT INT TERM HUP
+  if [ -n "$SLEEP_PID" ]; then kill "$SLEEP_PID" 2>/dev/null || true; fi
+  bash "$RESOURCES/scripts/stop.sh" 2>/dev/null || true
+  echo "Traxer: App beendet — Host-Server und Worker gestoppt" >> "$LOG_FILE"
+  exit 0
+}
+trap quit_app EXIT INT TERM HUP
+
+# `wait` (unlike a foreground `sleep`) is interrupted by signals immediately.
+while true; do
+  sleep 30 &
+  SLEEP_PID=$!
+  wait "$SLEEP_PID" || true
+done

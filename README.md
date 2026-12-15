@@ -202,9 +202,9 @@ shared between server and client.
 | Biome            | 90 files, 0 errors / 0 warnings                        |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
 | Tests            | 30 test files / 115 tests (real temporary filesystems) |
-| Production build | 184.89 kB JS (gzip 61.17 kB)                           |
+| Production build | 184.90 kB JS (gzip 61.17 kB)                           |
 | TDD replay       | 29 modules, 29 RED / 29 GREEN                          |
-| Requirements     | 70 user requirements + 6 non-functional                |
+| Requirements     | 71 user requirements + 6 non-functional                |
 
 Evidence: `verification/tdd-transcript.txt`, `verification/p1-evidence.md`,
 `STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
@@ -357,3 +357,18 @@ Beim Start lädt die App `GET /api/workspace`, bei jeder Änderung schreibt sie
 `POST /api/workspace` (normalisiert durch `parseWorkspace()`). `localStorage` bleibt
 Offline-Fallback. `make uninstall` löscht diese Benutzerdaten nicht.
 Laufende Scan-Worker werden beim Stop via `cancelAllScans()` beendet.
+
+## Beenden im Dock
+
+Die App bleibt als Prozess aktiv, damit macOS im Rechtsklick-Menü des Dock-Icons
+**„Beenden"** anbietet. Ein Quit sendet `SIGTERM` an den Launcher; dessen Handler
+führt `scripts/stop.sh` aus (Host-Server inkl. Scan-Worker, verwaiste Prozesse,
+Port 8787 frei) und beendet dann die App selbst. Der Host-Workspace in
+`~/Library/Application Support/Traxer/workspace.json` bleibt erhalten — der
+nächste Klick auf das Dock-Icon ist ein echter Kaltstart mit Quelle, Zielen,
+Favoriten und Sprache.
+
+`make stop` beendet nur den Host-Server (Entwickler-Kommando); für den kompletten
+Quit der App ist „Beenden" im Dock der definierte Weg. `install.sh` beendet einen
+laufenden Launcher vor dem Ersetzen des Bundles, damit keine Alt-Instanz
+überlebt.

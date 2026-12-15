@@ -23,7 +23,8 @@ def copy_payload(destination: Path) -> None:
     for folder in ("server", "src"):
         shutil.copytree(ROOT / folder, destination / folder, ignore=shutil.ignore_patterns("__pycache__", "*.log"))
     (destination / "scripts").mkdir()
-    shutil.copy2(ROOT / "scripts" / "generate-fixtures.py", destination / "scripts" / "generate-fixtures.py")
+    for name in ("generate-fixtures.py", "stop.sh"):
+        shutil.copy2(ROOT / "scripts" / name, destination / "scripts" / name)
     for name in ("package.json", "package-lock.json", "README.md", "LICENSE"):
         shutil.copy2(ROOT / name, destination / name)
 
