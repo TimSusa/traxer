@@ -26,13 +26,13 @@ import {
 	undo as undoLibrary,
 	withoutMoved,
 } from "./lib/decisions";
+import { canDecode, oversizeMessage } from "./lib/decode-limit";
 import { DEFERRED, missingRequirements } from "./lib/deferred";
 import {
 	Locale,
 	Decision,
 	EventKind,
 	FolderId,
-	MaxDecodeBytes,
 	MoveTargetKind,
 	NavigationDirection,
 	OrganizeMode,
@@ -138,7 +138,7 @@ let playingPreviewName = $derived(
 );
 let waveformUrl: string | null = $derived(
 	previewUrl ??
-		(currentTrack === null || currentTrack.sizeBytes > MaxDecodeBytes
+		(currentTrack === null || !canDecode(currentTrack.sizeBytes)
 			? null
 			: provider.mediaUrl(currentTrack)),
 );
@@ -237,10 +237,7 @@ function selectTrack(index: number): void {
 	const track = library.tracks[index];
 	if (!track) return;
 	currentIndex = index;
-	waveformError =
-		track.sizeBytes > MaxDecodeBytes
-			? `Zu gross zum Decodieren (${Math.round(track.sizeBytes / 1_048_576)} MB) — serverseitige Peaks sind P2`
-			: null;
+	waveformError = !canDecode(track.sizeBytes) ? oversizeMessage(track.sizeBytes) : null;
 	emit(EventKind.TrackSelected, track.name);
 	if (autoplay) emit(EventKind.PlaybackStarted, provider.audioFor(track).url);
 }
@@ -1086,8 +1083,8 @@ onMount(() => void loadSources().then(restoreWorkspace));
 					onToggleTime={toggleTimeMode}
 					onUndo={requestUndo}
 					waveformError={waveformError ??
-						(displayTrack && displayTrack.sizeBytes > MaxDecodeBytes
-							? `Zu gross zum Decodieren (${Math.round(displayTrack.sizeBytes / 1_048_576)} MB) — serverseitige Peaks sind P2`
+						(displayTrack && !canDecode(displayTrack.sizeBytes)
+							? oversizeMessage(displayTrack.sizeBytes)
 							: null)}
 					onSwipe={swipe}
 					onWaveformReady={onWaveformReady}

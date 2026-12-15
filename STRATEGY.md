@@ -91,7 +91,9 @@ no writable folder grant, so every filesystem operation lives in a host process.
 `decodeAudioData` supports MP3/WAV/AAC/AIFF but not every container the walker lists
 (OGG/FLAC): such files are listed and produce a decode error rather than a fake waveform.
 Real mounted volumes can contain very large files (Pioneer has 1.3–2.7 GB WAVs in its
-root); `MAX_DECODE_BYTES = 80 MB` protects the browser, with pre-decoded peaks in P2.
+root); `MAX_DECODE_BYTES` caps the client-side full-file decode at Chromium's 2 GiB
+`ArrayBuffer` ceiling (measured: 2000 MiB decodes, 2048 MiB is rejected). Pre-decoded
+server-side peaks remain P2 for unlimited sizes.
 
 ## 4. 1-3-1 decision — backend runtime
 
@@ -824,3 +826,23 @@ Loop: three viewport measurements per iteration; final state has
 **GREEN-Beweis (v0.8.2):** `scripts/verify-launch.sh` meldet `1 / 1 / 1` Tab über drei Starts (Force Quit, Dock Quit, Kaltstart), `health.source=Deep House` nach dem Kaltstart, Port 8787 nach Dock Quit frei, `npm run verify` EXIT 0. Der Tab wird beim Reuse neu geladen, damit ein frischer Host-Server seinen `trackIndex` über den Workspace-Restore wieder aufbaut.
 
 **Implementation Plan:** 1) `APP_URL`-Konstante im Launcher, `healthy()` und `open` darauf umstellen. 2) `reuse_ui()` per AppleScript (Chrome, Safari-Best-Effort) — vorhandenen Tab per `set URL` neu laden, aktivieren, sonst `open`. 3) `scripts/verify-launch.sh` von RED nach GREEN führen. 4) `npm run verify` → `package_release.py` → `install.sh` → Live-Test (1/2/3 Starts, health.source, Audio). 5) README auf die tatsächliche Schale aktualisieren.
+
+## Dekodier-Limit grosser WAVs: 1-3-1 (evaluated, Option B)
+
+**Problem:** Traxer soll WAV-Dateien ueber 200 MB vorhoeren koennen, ohne dass ein willkuerliches 80-MB-Limit den Workflow blockiert.
+
+| Option                                                             | Pro                                                                                                         | Contra                                                                                                       | Urteil   |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | -------- |
+| A: 80-MB-Guard beibehalten                                         | Kleiner Speicherbedarf                                                                                      | 200-MB-WAVs und die 1.3-2.7-GB-Dateien auf Pioneer gar nicht abspielbar; Grenze war nie technisch begruendet | **NEIN** |
+| B: Guard auf die gemessene Chromium-Grenze setzen (2 GiB - 1 Byte) | Eine Konstante, keine neue Dependency, 200 MB funktioniert sofort, Obergrenze ist die echte Plattformgrenze | Tab braucht ~4x Dateigroesse RAM; iPad Safari bei sehr grossen Dateien langsam                               | **JA**   |
+| C: Serverseitige Peaks + MediaElement-Streaming                    | Kein Groessenlimit, konstanter Speicher                                                                     | Neuer Endpunkt, Peak-Format, Player-Backend-Wechsel, Seek/Tests/Docs - eigenes Projekt                       | **P2**   |
+
+**Messungen (HeadlessChrome 158, echtes `decodeAudioData`, 16-bit Stereo-WAV):** 100 MB 0.9 s, 220 MB 2.1 s, 400 MB 3.7 s, 600 MB 5.6 s, 900 MB 8.4 s, 1200 MB 11.2 s, 1600 MB 14.8 s, 2000 MB 18.8 s - alle `ready`; 2048 MB und 2100 MB scheitern mit `The ArrayBuffer/ArrayBufferView size exceeds the supported range`. Der Server dekodiert nichts: `/api/media` streamt nur (`Content-Length`), die Grenze liegt im Browser.
+
+**Empfehlung:** B fuer „erstmal". `MaxDecodeBytes = 2 * 1024 * 1024 * 1024 - 1`, Guard und Meldung in `src/lib/decode-limit.ts` (eine Quelle), die irrefuehrende P2-Meldung aus der GUI entfernt.
+
+**YAGNI-Urteil:** 1 verworfener Scope - serverseitige Peaks/Streaming-Backend, NEIN. **P2-Trigger:** erst wenn ein Client (iPad Safari oder ein Host mit < 8 GB RAM) bei Dateien > 500 MB messbar abbricht oder die Dauer des Voll-Dekodierens stoert.
+
+**Anforderungen-Tally:** 73 User-Requirements + 6 non-functional = 79, unveraendert; keine neue R-ID.
+
+**Definition of Done:** 220-MB-WAV wird in der App geladen (`waveform-ready`), 1-GiB-WAV ebenfalls, `npm run verify` EXIT 0, `/api/health.maxDecodeBytes` = 2147483647, README/STRATEGY-Zahlen aktualisiert, keine P2-Hinweise in GUI/README.

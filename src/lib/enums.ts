@@ -183,7 +183,13 @@ export const SwipeThresholdPx = 90;
 export const LongPressMs = 500;
 export const EventLogLimit = 40;
 export const WaveformHeight = 76;
-export const MaxDecodeBytes = 80 * 1024 * 1024;
+/**
+ * Chromium's decodeAudioData rejects ArrayBuffers >= 2 GiB ("size exceeds the
+ * supported range"): measured 2000 MiB decoded, 2048 MiB rejected. wavesurfer
+ * fetches the whole file and decodes it into Float32 PCM, so a tab needs ~4x
+ * the file size in RAM at the peak.
+ */
+export const MaxDecodeBytes = 2 * 1024 * 1024 * 1024 - 1;
 export const MaxWalkFiles = 2000;
 export const MaxWalkDirs = 500;
 export const MaxTreeRows = MaxWalkDirs;

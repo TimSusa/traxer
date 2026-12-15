@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
 	BinFolderName,
 	Decision,
+	MaxDecodeBytes,
 	ProviderId,
 	Requirement,
 	SwipeDirection,
@@ -47,5 +48,9 @@ describe("enums", () => {
 	});
 	it("keeps tuning constants", () => {
 		expect(BinFolderName).toBe("BIN");
+	});
+	it("admits WAV files above 200 MB up to the browser's hard ArrayBuffer limit", () => {
+		expect(MaxDecodeBytes).toBeGreaterThanOrEqual(220 * 1024 * 1024);
+		expect(MaxDecodeBytes).toBe(2 * 1024 * 1024 * 1024 - 1);
 	});
 });

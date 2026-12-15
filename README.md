@@ -205,10 +205,10 @@ shared between server and client.
 
 | Gate             | Result                                                 |
 | ---------------- | ------------------------------------------------------ |
-| Biome            | 571 files, 0 errors / 0 warnings                       |
+| Biome            | 573 files, 0 errors / 0 warnings                       |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
-| Tests            | 31 test files / 120 tests (real temporary filesystems) |
-| Production build | 185.44 kB JS (gzip 61.34 kB)                           |
+| Tests            | 32 test files / 124 tests (real temporary filesystems) |
+| Production build | 185.43 kB JS (gzip 61.36 kB)                           |
 | TDD replay       | 29 modules, 29 RED / 29 GREEN                          |
 | Requirements     | 73 user requirements + 6 non-functional                |
 
@@ -225,8 +225,12 @@ destination preview, per-item undo, column resize and persistence with
 - Verified in a desktop browser on the host; no physical iPad deployment or
   hardware test was performed.
 - The host must be running and reachable over LAN; the OS provides the mount.
-- Files above `MaxDecodeBytes` (80 MB) are listed but not decoded in the
-  browser; the cell shows an explicit error.
+- Decoding happens in the browser (wavesurfer `WebAudio` / `decodeAudioData`),
+  not on the host; `/api/media` only streams the file. Files above `MaxDecodeBytes`
+  (2 GiB - 1 byte, Chromium's `ArrayBuffer` ceiling) are listed but not decoded,
+  with an explicit error naming the limit. The whole file is held in the tab as
+  Float32 PCM, so a track needs roughly 4x its file size in RAM at the peak:
+  very large WAVs stay slow on memory-constrained clients such as iPad Safari.
 - Durations for non-WAV files use `ffprobe` when available on the host;
   otherwise the duration cell stays empty rather than showing a guess.
 - Decisions and autoplay are in-memory; the workspace (source, destinations,

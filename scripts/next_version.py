@@ -47,7 +47,7 @@ def main() -> None:
             lines += [f"### {title}", ""] + [f"- {entry}" for entry in entries] + [""]
     if not last and not any(entry for _, pattern in sections for entry in log.splitlines() if re.match(pattern, entry)):
         lines += ["- Initial public release", ""]
-    Path("CHANGELOG.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    Path("CHANGELOG.md").write_text("\n".join(lines).rstrip("\n") + "\n", encoding="utf-8")
     print(version)
 
 
