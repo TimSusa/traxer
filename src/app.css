@@ -1200,3 +1200,31 @@ html, body { height: 100%; }
   font-size: 11px;
 }
 .favorite-remove:hover { color: #f87171; }
+
+.tree-head-toggle {
+  margin-left: auto;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  line-height: 1;
+}
+.tree-head-toggle:hover { color: var(--text); }
+.sidebar-reopen {
+  position: fixed;
+  left: 8px;
+  top: 56px;
+  z-index: 40;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-2);
+  color: var(--muted);
+  cursor: pointer;
+}
+.sidebar-reopen:hover { color: var(--text); }

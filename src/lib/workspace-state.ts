@@ -1,3 +1,5 @@
+import { Locale } from "./enums";
+
 export const WORKSPACE_STORAGE_KEY = "traxer.workspace.v1";
 
 export interface WorkspaceState {
@@ -9,6 +11,7 @@ export interface WorkspaceState {
 	readonly expandedSources: readonly string[];
 	/** Destination folders expanded to show their tracks; default: all collapsed. */
 	readonly expandedTargets: readonly string[];
+	readonly locale: Locale;
 	/** Starred source folders, checked for availability on load. */
 	readonly favorites: readonly string[];
 }
@@ -20,6 +23,7 @@ export const EMPTY_WORKSPACE: WorkspaceState = {
 	expandedSources: ["host"],
 	expandedTargets: [],
 	favorites: [],
+	locale: Locale.De,
 };
 
 function browserStorage(): Storage | null {
@@ -49,10 +53,11 @@ export function loadWorkspaceState(storage: Storage | null = browserStorage()): 
 		const expandedTargets = Array.isArray(parsed.expandedTargets)
 			? parsed.expandedTargets.filter((entry): entry is string => typeof entry === "string")
 			: [];
+		const locale: Locale = parsed.locale === Locale.En ? Locale.En : Locale.De;
 		const favorites = Array.isArray(parsed.favorites)
 			? parsed.favorites.filter((entry): entry is string => typeof entry === "string")
 			: [];
-		return { sourcePath, targetPath, targets, expandedSources, expandedTargets, favorites };
+		return { sourcePath, targetPath, targets, expandedSources, expandedTargets, favorites, locale };
 	} catch {
 		return EMPTY_WORKSPACE;
 	}

@@ -1,4 +1,6 @@
 <script lang="ts">
+import { getContext } from "svelte";
+import { I18N_CONTEXT, type I18nContext } from "../i18n";
 import SourceTree from "./SourceTree.svelte";
 import type { SourceNode } from "../types";
 
@@ -13,6 +15,8 @@ let {
 	initialExpanded = ["host"],
 	restorePath = null,
 	favorites = [],
+	sidebarOpen = true,
+	onToggleSidebar,
 	onToggleFavorite,
 	onExpandedChange,
 }: {
@@ -26,9 +30,13 @@ let {
 	initialExpanded?: readonly string[] | undefined;
 	restorePath?: string | null | undefined;
 	favorites?: readonly string[] | undefined;
+	sidebarOpen?: boolean | undefined;
+	onToggleSidebar?: (() => void) | undefined;
 	onToggleFavorite?: ((node: SourceNode) => void) | undefined;
 	onExpandedChange?: ((ids: readonly string[]) => void) | undefined;
 } = $props();
+
+const t = getContext<I18nContext>(I18N_CONTEXT).t;
 
 let tree: { moveFocus(delta: number): void; activateFocused(): void } | null = $state(null);
 
@@ -49,7 +57,9 @@ export function activateFocused(): void {
 		testId="sidebar-tree"
 		searchable={false}
 		compact={true}
-		title="Datenquellen"
+		title={t("sources")}
+		{sidebarOpen}
+		{onToggleSidebar}
 		{initialExpanded}
 		{restorePath}
 		{favorites}
@@ -61,5 +71,5 @@ export function activateFocused(): void {
 		{onError}
 		onContextMenu={onSourceMenu}
 	/>
-	<p class="hint">Laufwerk aufklappen, Unterordner antippen — kein Pfad eintippen nötig.</p>
+	<p class="hint">{t("sidebarHint")}</p>
 </section>

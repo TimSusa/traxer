@@ -1,4 +1,5 @@
 <script lang="ts">
+import { setContext } from "svelte";
 import { onMount } from "svelte";
 import DeferredPanel from "./lib/components/DeferredPanel.svelte";
 import EventLogPanel from "./lib/components/EventLogPanel.svelte";
@@ -26,6 +27,7 @@ import {
 } from "./lib/decisions";
 import { DEFERRED, missingRequirements } from "./lib/deferred";
 import {
+	Locale,
 	Decision,
 	EventKind,
 	FolderId,
@@ -49,6 +51,7 @@ import { clampVolume, volumePercent } from "./lib/player-state";
 import { tracksInFolder } from "./lib/tree";
 import { fileNameFromPath, mediaUrlForPath } from "./lib/preview";
 import { isFavorite, toggleFavorite } from "./lib/favorites";
+import { I18N_CONTEXT, type I18nContext, type TranslationKey, translate } from "./lib/i18n";
 import { resolveTargetChoice } from "./lib/target-folders";
 import { loadWorkspaceState, saveWorkspaceState } from "./lib/workspace-state";
 import type {
@@ -111,6 +114,7 @@ let targetChoiceTrack: Track | null = $state(null);
 let favorites: readonly string[] = $state([]);
 let favoriteAvailability: Record<string, boolean> = $state({});
 let menuFavoritePath: string | null = $state(null);
+let locale: Locale = $state(Locale.De);
 let pendingPlayId: string | null = $state(null);
 let previewPath: string | null = $state(null);
 let previewUrl: string | null = $state(null);
@@ -848,6 +852,20 @@ function selectFavorite(folderPath: string): void {
 	void chooseSource({ path: folderPath });
 }
 
+const t = (key: TranslationKey): string => translate(locale, key);
+setContext<I18nContext>(I18N_CONTEXT, {
+	t,
+	get locale() {
+		return locale;
+	},
+});
+
+function toggleLocale(): void {
+	locale = locale === Locale.De ? Locale.En : Locale.De;
+	persistWorkspace();
+	emit(EventKind.LocaleChanged, locale);
+}
+
 function persistWorkspace(): void {
 	saveWorkspaceState({
 		sourcePath: source?.path ?? null,
@@ -856,6 +874,7 @@ function persistWorkspace(): void {
 		expandedSources: expandedSourceIds,
 		expandedTargets,
 		favorites,
+		locale,
 	});
 }
 
@@ -885,6 +904,7 @@ async function restoreWorkspace(): Promise<void> {
 	restoreSourcePath = saved.sourcePath;
 	targetFolderPath = saved.targetPath ?? saved.targets[0] ?? null;
 	favorites = saved.favorites;
+	locale = saved.locale;
 	void refreshFolderInfo();
 	void checkFavorites();
 	if (saved.targets.length > 0 || saved.sourcePath) {
@@ -900,41 +920,43 @@ onMount(() => void loadSources().then(restoreWorkspace));
 	<header class="app-header">
 		<div class="brand">traxer<span>.</span></div>
 		<div class="stats" aria-label="Statistik">
-			<span class="stat">Tracks <b>{stats.total}</b></span>
-			<span class="stat">gehört <b>{stats.heard}</b></span>
-			<span class="stat stat--good">positiv <b>{stats.positive}</b></span>
-			<span class="stat stat--bad">BIN <b>{stats.negative}</b></span>
-			<span class="stat">ausgewählt <b>{selectedIds.length}</b></span>
-			<span class="stat">{source?.name ?? "keine Quelle"}</span>
+			<span class="stat">{t("tracks")} <b>{stats.total}</b></span>
+			<span class="stat">{t("heard")} <b>{stats.heard}</b></span>
+			<span class="stat stat--good">{t("positive")} <b>{stats.positive}</b></span>
+			<span class="stat stat--bad">{t("bin")} <b>{stats.negative}</b></span>
+			<span class="stat">{t("selected")} <b>{selectedIds.length}</b></span>
+			<span class="stat">{source?.name ?? t("noSource")}</span>
 		</div>
 		<div class="header-actions">
 			<button
 				type="button"
 				class="btn btn--primary"
 				data-testid="connect-btn"
-				title={missingIds.join(" · ")}
-				onclick={() => (isConnectOpen = true)}>Quelle wählen</button
+				title={missingIds.join(" · ") || t("tooltipChooseSource")}
+				onclick={() => (isConnectOpen = true)}>{t("chooseSource")}</button
 			>
 			<button
 				type="button"
-				class="btn btn--ghost"
-				data-testid="toggle-sidebar"
-				aria-pressed={isSidebarOpen}
-				onclick={toggleSidebar}>{isSidebarOpen ? "Sidebar aus" : "Sidebar ein"}</button
+				class="btn btn--ghost btn--tiny"
+				data-testid="locale-toggle"
+				title={t("languageToggle")}
+				onclick={toggleLocale}>{locale === Locale.De ? "DE" : "EN"} ⇄</button
 			>
 			<button
 				type="button"
 				class="btn btn--ghost"
 				data-testid="organize-btn"
 				disabled={selectedIds.length === 0}
-				onclick={openOrganizeFromHeader}>Organisieren</button
+				title={t("tooltipOrganize")}
+				onclick={openOrganizeFromHeader}>{t("organize")}</button
 			>
 			<button
 				type="button"
 				class="btn btn--ghost"
 				data-testid="undo-btn"
 				disabled={library.history.length === 0}
-				onclick={undoLast}>Undo</button
+				title={t("tooltipUndo")}
+				onclick={undoLast}>{t("undo")}</button
 			>
 		</div>
 	</header>
@@ -944,10 +966,22 @@ onMount(() => void loadSources().then(restoreWorkspace));
 	{/if}
 
 	<div class="workspace" class:no-sidebar={!isSidebarOpen}>
+		{#if !isSidebarOpen}
+			<button
+				type="button"
+				class="sidebar-reopen"
+				data-testid="sidebar-reopen"
+				aria-label={t("tooltipReopenSidebar")}
+				title={t("tooltipReopenSidebar")}
+				onclick={toggleSidebar}>☰</button
+			>
+		{/if}
 		{#if isSidebarOpen}
 			<aside class="sidebar panel" aria-label="Datenquellen und Ordner" data-testid="sidebar">
 				<SourceList
 					bind:this={sourceList}
+					sidebarOpen={isSidebarOpen}
+					onToggleSidebar={toggleSidebar}
 					{sources}
 					{activeSourceId}
 					onBrowse={browseNode}

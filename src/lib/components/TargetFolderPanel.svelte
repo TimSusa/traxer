@@ -1,4 +1,6 @@
 <script lang="ts">
+import { getContext } from "svelte";
+import { I18N_CONTEXT, type I18nContext } from "../i18n";
 import type { FolderInfo, FolderTrack, MoveOrigin } from "../types";
 import DisclosureIcon from "./DisclosureIcon.svelte";
 
@@ -40,6 +42,8 @@ let {
 	playingPreviewName: string | null;
 } = $props();
 
+const t = getContext<I18nContext>(I18N_CONTEXT).t;
+
 function basename(folderPath: string): string {
 	return folderPath.split("/").filter(Boolean).pop() ?? folderPath;
 }
@@ -65,7 +69,7 @@ function onDropOn(event: DragEvent, folderPath: string): void {
 					type="button"
 					class="target-move-selected"
 					disabled={!canMove}
-					title="Ausgewählte Tracks in den Zielordner verschieben"
+					title={t("tooltipMoveSelected")}
 					data-testid="target-move-selected"
 					onclick={onMoveSelected}>↳ {selectedCount} hierher</button
 				>
@@ -73,7 +77,7 @@ function onDropOn(event: DragEvent, folderPath: string): void {
 			<button
 				type="button"
 				class="target-add"
-				title="Zielordner auswählen"
+				title={t("tooltipAddTarget")}
 				aria-label="Zielordner auswählen"
 				data-testid="target-add"
 				onclick={onAdd}>+</button
@@ -128,7 +132,7 @@ function onDropOn(event: DragEvent, folderPath: string): void {
 					<button
 						type="button"
 						class="target-more"
-						title="Kontextmenü · Im Finder zeigen"
+						title={t("tooltipMenu")}
 						aria-label="Kontextmenü"
 						data-testid="target-menu"
 						onclick={(event) => {
@@ -139,7 +143,7 @@ function onDropOn(event: DragEvent, folderPath: string): void {
 					<button
 						type="button"
 						class="target-remove"
-						title="Aus der Liste entfernen"
+						title={t("tooltipRemoveTarget")}
 						aria-label="Zielordner entfernen"
 						data-testid="target-remove"
 						onclick={() => onRemove(target)}>✕</button
@@ -152,7 +156,7 @@ function onDropOn(event: DragEvent, folderPath: string): void {
 								<button
 									type="button"
 									class="target-track__name"
-									title="Vorhören — Waveform unten aktualisieren"
+									title={t("tooltipPreview")}
 									data-testid="target-preview"
 									onclick={() => onPreview(target, item)}>{item.name}</button
 								>
@@ -171,7 +175,7 @@ function onDropOn(event: DragEvent, folderPath: string): void {
 									<button
 										type="button"
 										class="target-undo"
-										title="Zurück an den Ursprungsort verschieben"
+										title={t("undoTrack")}
 										aria-label={`${item.name} zurück verschieben`}
 										data-testid="target-undo"
 										onclick={() => onUndoTrack(origin, target)}>↩</button
@@ -180,7 +184,7 @@ function onDropOn(event: DragEvent, folderPath: string): void {
 								<button
 									type="button"
 									class="target-discard"
-									title="Aus dem Zielordner entfernen (in BIN verschieben)"
+									title={t("tooltipDiscard")}
 									aria-label={`${item.name} löschen`}
 									data-testid="target-discard"
 									onclick={() => onDiscard(target, item.name)}>✕</button

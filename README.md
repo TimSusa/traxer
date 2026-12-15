@@ -201,10 +201,10 @@ shared between server and client.
 | ---------------- | ------------------------------------------------------ |
 | Biome            | 90 files, 0 errors / 0 warnings                        |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
-| Tests            | 28 test files / 109 tests (real temporary filesystems) |
-| Production build | 177.38 kB JS (gzip 58.94 kB)                           |
-| TDD replay       | 27 modules, 27 RED / 27 GREEN                          |
-| Requirements     | 67 user requirements + 6 non-functional                |
+| Tests            | 29 test files / 111 tests (real temporary filesystems) |
+| Production build | 184.59 kB JS (gzip 61.09 kB)                           |
+| TDD replay       | 28 modules, 28 RED / 28 GREEN                          |
+| Requirements     | 68 user requirements + 6 non-functional                |
 
 Evidence: `verification/tdd-transcript.txt`, `verification/p1-evidence.md`,
 `STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
@@ -318,3 +318,14 @@ validates the `Info.plist` and derives the app version from the latest `v*` tag
   („nicht verfügbar") und lässt sich nicht mehr auswählen.
 - Geprüft wird beim App-Start, nach jedem Quellen-Refresh und über den `↻`-Button im
   Panel — kein dauerhaftes Hintergrund-Polling.
+
+## Sprache & Bedienung
+
+- **`DE ⇄ EN`** in der Kopfzeile schaltet zwischen Deutsch und Englisch um; die Wahl
+  wird im Workspace persistiert und beim nächsten Laden wiederhergestellt. Alle
+  UI-Texte und Tooltips liegen zentral in `src/lib/i18n.ts` (eine Quelle der
+  Wahrheit) und werden über einen Svelte-Context an die Komponenten gegeben.
+- Der **Sidebar-Umschalter** sitzt als unauffälliges `☰` im
+  „Datenquellen"-Header (nicht mehr rechts oben). Bei geschlossener Sidebar
+  erscheint ein gleicher Button an der linken Kante zum Wiederöffnen.
+- Alle Bedienelemente haben **Tooltips**, die mit der Sprache wechseln.

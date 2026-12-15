@@ -31,8 +31,8 @@ Error: Failed to resolve import "./enums" from "src/lib/enums.test.ts". Does the
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:27
-   Duration  570ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:48:38
+   Duration  565ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === enums / GREEN ===
@@ -42,8 +42,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:39:28
-   Duration  533ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:48:39
+   Duration  536ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === track / RED ===
@@ -77,8 +77,8 @@ Error: Failed to resolve import "./track" from "src/lib/track.test.ts". Does the
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:29
-   Duration  551ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:48:40
+   Duration  552ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === track / GREEN ===
@@ -88,8 +88,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:39:30
-   Duration  551ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:48:41
+   Duration  555ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === tree / RED ===
@@ -123,8 +123,8 @@ Error: Failed to resolve import "./tree" from "src/lib/tree.test.ts". Does the f
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:31
-   Duration  571ms (environment 64%, setup 20%, transform 16%, worker 1%)
+   Start at  16:48:42
+   Duration  566ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === tree / GREEN ===
@@ -134,8 +134,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  4 passed (4)
-   Start at  16:39:33
-   Duration  556ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:48:43
+   Duration  552ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%, import 1%)
 
 GREEN exit=0
 === organize / RED ===
@@ -169,8 +169,8 @@ Error: Failed to resolve import "./organize" from "src/lib/organize.test.ts". Do
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:34
-   Duration  571ms (environment 64%, setup 20%, transform 16%, worker 1%)
+   Start at  16:48:44
+   Duration  564ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === organize / GREEN ===
@@ -180,8 +180,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:39:35
-   Duration  549ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:48:45
+   Duration  556ms (environment 64%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === provider / RED ===
@@ -215,7 +215,7 @@ Error: Failed to resolve import "./provider" from "src/lib/provider.test.ts". Do
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:36
+   Start at  16:48:47
    Duration  570ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
@@ -226,8 +226,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  6 passed (6)
-   Start at  16:39:37
-   Duration  549ms (environment 63%, setup 19%, transform 15%, tests 1%, worker 1%, import 1%)
+   Start at  16:48:48
+   Duration  572ms (environment 63%, setup 19%, transform 16%, tests 1%, import 1%, worker 1%)
 
 GREEN exit=0
 === decisions / RED ===
@@ -261,8 +261,8 @@ Error: Failed to resolve import "./decisions" from "src/lib/decisions.test.ts". 
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:38
-   Duration  562ms (environment 65%, setup 19%, transform 15%, worker 1%)
+   Start at  16:48:49
+   Duration  576ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === decisions / GREEN ===
@@ -272,8 +272,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  11 passed (11)
-   Start at  16:39:39
-   Duration  552ms (environment 63%, setup 19%, transform 16%, tests 1%, import 1%, worker 1%)
+   Start at  16:48:50
+   Duration  555ms (environment 63%, setup 19%, transform 16%, tests 1%, import 1%, worker 1%)
 
 GREEN exit=0
 === events / RED ===
@@ -307,8 +307,8 @@ Error: Failed to resolve import "./events" from "src/lib/events.test.ts". Does t
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:41
-   Duration  562ms (environment 65%, setup 19%, transform 15%, worker 1%)
+   Start at  16:48:51
+   Duration  571ms (environment 64%, setup 20%, transform 16%, worker 1%)
 
 RED exit=1
 === events / GREEN ===
@@ -318,8 +318,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:39:42
-   Duration  550ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:48:52
+   Duration  556ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === deferred / RED ===
@@ -353,8 +353,8 @@ Error: Failed to resolve import "./deferred" from "src/lib/deferred.test.ts". Do
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:43
-   Duration  571ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:48:54
+   Duration  567ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === deferred / GREEN ===
@@ -364,7 +364,7 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:39:44
+   Start at  16:48:55
    Duration  554ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
@@ -399,8 +399,8 @@ Error: Failed to resolve import "./labels" from "src/lib/labels.test.ts". Does t
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:45
-   Duration  567ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:48:56
+   Duration  564ms (environment 65%, setup 19%, transform 15%, worker 1%)
 
 RED exit=1
 === labels / GREEN ===
@@ -410,8 +410,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  2 passed (2)
-   Start at  16:39:46
-   Duration  552ms (environment 63%, setup 19%, transform 16%, worker 1%, tests 1%)
+   Start at  16:48:57
+   Duration  549ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === navigation / RED ===
@@ -445,8 +445,8 @@ Error: Failed to resolve import "./navigation" from "src/lib/navigation.test.ts"
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:47
-   Duration  565ms (environment 65%, setup 19%, transform 15%, worker 1%)
+   Start at  16:48:58
+   Duration  567ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === navigation / GREEN ===
@@ -456,8 +456,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  7 passed (7)
-   Start at  16:39:49
-   Duration  560ms (environment 62%, setup 19%, transform 16%, tests 2%, worker 1%)
+   Start at  16:48:59
+   Duration  559ms (environment 63%, setup 19%, transform 15%, tests 2%, worker 1%, import 1%)
 
 GREEN exit=0
 === source-tree / RED ===
@@ -491,8 +491,8 @@ Error: Failed to resolve import "./source-tree" from "src/lib/source-tree.test.t
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:50
-   Duration  573ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:00
+   Duration  562ms (environment 65%, setup 19%, transform 15%, worker 1%)
 
 RED exit=1
 === source-tree / GREEN ===
@@ -502,8 +502,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  8 passed (8)
-   Start at  16:39:51
-   Duration  563ms (environment 62%, setup 19%, transform 16%, tests 3%, worker 1%, import 1%)
+   Start at  16:49:02
+   Duration  562ms (environment 62%, setup 19%, transform 16%, tests 3%, worker 1%, import 1%)
 
 GREEN exit=0
 === playback-policy / RED ===
@@ -536,8 +536,8 @@ Error: Failed to resolve import "./playback-policy" from "src/lib/playback-polic
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:52
-   Duration  577ms (environment 64%, setup 20%, transform 16%, worker 1%)
+   Start at  16:49:03
+   Duration  561ms (environment 65%, setup 19%, transform 15%, worker 1%)
 
 RED exit=1
 === playback-policy / GREEN ===
@@ -547,8 +547,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  2 passed (2)
-   Start at  16:39:53
-   Duration  550ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:49:04
+   Duration  548ms (environment 63%, setup 19%, transform 16%, worker 1%, tests 1%)
 
 GREEN exit=0
 === scan-progress / RED ===
@@ -582,8 +582,8 @@ Error: Failed to resolve import "./scan-progress" from "src/lib/scan-progress.te
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:54
-   Duration  558ms (environment 65%, setup 19%, transform 15%, worker 1%)
+   Start at  16:49:05
+   Duration  567ms (environment 64%, setup 20%, transform 16%, worker 1%)
 
 RED exit=1
 === scan-progress / GREEN ===
@@ -593,8 +593,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  2 passed (2)
-   Start at  16:39:55
-   Duration  553ms (environment 64%, setup 19%, transform 15%, worker 1%, tests 1%)
+   Start at  16:49:06
+   Duration  550ms (environment 63%, setup 19%, transform 16%, worker 1%, tests 1%)
 
 GREEN exit=0
 === virtual-window / RED ===
@@ -628,8 +628,8 @@ Error: Failed to resolve import "./virtual-window" from "src/lib/virtual-window.
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:57
-   Duration  565ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:07
+   Duration  567ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === virtual-window / GREEN ===
@@ -639,8 +639,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:39:58
-   Duration  548ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:49:08
+   Duration  548ms (environment 64%, setup 19%, transform 15%, tests 1%, worker 1%)
 
 GREEN exit=0
 === player-state / RED ===
@@ -673,8 +673,8 @@ Error: Failed to resolve import "./player-state" from "src/lib/player-state.test
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:39:59
-   Duration  570ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:10
+   Duration  571ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === player-state / GREEN ===
@@ -684,8 +684,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:40:00
-   Duration  532ms (environment 65%, setup 19%, transform 15%, tests 1%, worker 1%)
+   Start at  16:49:11
+   Duration  548ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === keyboard / RED ===
@@ -718,8 +718,8 @@ Error: Failed to resolve import "./keyboard" from "src/lib/keyboard.test.ts". Do
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:01
-   Duration  564ms (environment 64%, setup 20%, transform 16%, worker 1%)
+   Start at  16:49:12
+   Duration  572ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === keyboard / GREEN ===
@@ -729,8 +729,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  6 passed (6)
-   Start at  16:40:02
-   Duration  548ms (environment 64%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:49:13
+   Duration  551ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === reveal / RED ===
@@ -763,8 +763,8 @@ Error: Failed to resolve import "./reveal" from "src/lib/reveal.test.ts". Does t
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:03
-   Duration  562ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:14
+   Duration  570ms (environment 64%, setup 20%, transform 16%, worker 1%)
 
 RED exit=1
 === reveal / GREEN ===
@@ -774,8 +774,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  16:40:05
-   Duration  552ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:49:15
+   Duration  556ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === target-folders / RED ===
@@ -809,8 +809,8 @@ Error: Failed to resolve import "./target-folders" from "src/lib/target-folders.
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:06
-   Duration  572ms (environment 64%, setup 20%, transform 16%, worker 1%)
+   Start at  16:49:16
+   Duration  571ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === target-folders / GREEN ===
@@ -820,8 +820,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  4 passed (4)
-   Start at  16:40:07
-   Duration  557ms (environment 62%, setup 19%, transform 16%, tests 3%, worker 1%)
+   Start at  16:49:18
+   Duration  563ms (environment 62%, setup 18%, transform 16%, tests 2%, worker 1%)
 
 GREEN exit=0
 === workspace-state / RED ===
@@ -835,12 +835,13 @@ GREEN exit=0
  FAIL  src/lib/workspace-state.test.ts [ src/lib/workspace-state.test.ts ]
 Error: Failed to resolve import "./workspace-state" from "src/lib/workspace-state.test.ts". Does the file exist?
   Plugin: vite:import-analysis
-  File: /Users/timsusawork/dev/traxer/src/lib/workspace-state.test.ts:7:7
+  File: /Users/timsusawork/dev/traxer/src/lib/workspace-state.test.ts:8:7
   1  |  import { describe, expect, it } from "vitest";
-  2  |  import { EMPTY_WORKSPACE, WORKSPACE_STORAGE_KEY, loadWorkspaceState, saveWorkspaceState } from "./workspace-state";
+  2  |  import { Locale } from "./enums";
+  3  |  import { EMPTY_WORKSPACE, WORKSPACE_STORAGE_KEY, loadWorkspaceState, saveWorkspaceState } from "./workspace-state";
      |                                                                                                  ^
-  3  |  function fakeStorage() {
-  4  |  	const data = new Map();
+  4  |  function fakeStorage() {
+  5  |  	const data = new Map();
  ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
  ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
  ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
@@ -854,8 +855,8 @@ Error: Failed to resolve import "./workspace-state" from "src/lib/workspace-stat
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:08
-   Duration  563ms (environment 65%, setup 19%, transform 15%, worker 1%)
+   Start at  16:49:19
+   Duration  567ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === workspace-state / GREEN ===
@@ -865,8 +866,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:40:09
-   Duration  554ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:49:20
+   Duration  555ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === folder-info / RED ===
@@ -900,8 +901,8 @@ Error: Failed to resolve import "./folder-info.ts" from "server/folder-info.test
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:10
-   Duration  568ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:21
+   Duration  567ms (environment 64%, setup 20%, transform 16%, worker 1%)
 
 RED exit=1
 === folder-info / GREEN ===
@@ -911,8 +912,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:40:11
-   Duration  565ms (environment 61%, setup 19%, transform 16%, tests 4%, import 1%, worker 1%)
+   Start at  16:49:22
+   Duration  569ms (environment 61%, setup 18%, transform 16%, tests 3%, import 1%, worker 1%)
 
 GREEN exit=0
 === move-log / RED ===
@@ -946,8 +947,8 @@ Error: Failed to resolve import "./move-log.ts" from "server/move-log.test.ts". 
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:13
-   Duration  584ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:23
+   Duration  590ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === move-log / GREEN ===
@@ -957,8 +958,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  2 passed (2)
-   Start at  16:40:14
-   Duration  558ms (environment 64%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:49:25
+   Duration  550ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
 === preview / RED ===
@@ -991,8 +992,8 @@ Error: Failed to resolve import "./preview" from "src/lib/preview.test.ts". Does
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:15
-   Duration  564ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:26
+   Duration  568ms (environment 65%, setup 19%, transform 15%, worker 1%)
 
 RED exit=1
 === preview / GREEN ===
@@ -1002,8 +1003,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  16:40:16
-   Duration  549ms (environment 64%, setup 19%, transform 16%, worker 1%, tests 1%)
+   Start at  16:49:27
+   Duration  553ms (environment 64%, setup 19%, transform 15%, worker 1%, tests 1%)
 
 GREEN exit=0
 === columns / RED ===
@@ -1036,8 +1037,8 @@ Error: Failed to resolve import "./columns" from "src/lib/columns.test.ts". Does
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:17
-   Duration  564ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:28
+   Duration  567ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === columns / GREEN ===
@@ -1047,8 +1048,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  2 passed (2)
-   Start at  16:40:18
-   Duration  554ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+   Start at  16:49:29
+   Duration  538ms (environment 65%, setup 19%, transform 15%, tests 1%, worker 1%)
 
 GREEN exit=0
 === favorites / RED ===
@@ -1081,8 +1082,8 @@ Error: Failed to resolve import "./favorites" from "src/lib/favorites.test.ts". 
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:19
-   Duration  570ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:30
+   Duration  552ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === favorites / GREEN ===
@@ -1092,7 +1093,53 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  2 passed (2)
-   Start at  16:40:21
+   Start at  16:49:31
+   Duration  551ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== i18n / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/i18n.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/i18n.test.ts [ src/lib/i18n.test.ts ]
+Error: Failed to resolve import "./i18n" from "src/lib/i18n.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/i18n.test.ts:3:26
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { Locale } from "./enums";
+  3  |  import { translate } from "./i18n";
+     |                             ^
+  4  |  describe("i18n", () => {
+  5  |  	it("returns German and English labels and falls back to German", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  16:49:33
+   Duration  571ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== i18n / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  16:49:34
    Duration  553ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
 
 GREEN exit=0
@@ -1127,8 +1174,8 @@ Error: Failed to resolve import "./mounts" from "server/mounts.test.ts". Does th
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:22
-   Duration  567ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:35
+   Duration  568ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === mounts / GREEN ===
@@ -1138,8 +1185,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  16:40:23
-   Duration  583ms (environment 59%, setup 18%, transform 15%, tests 6%, import 1%, worker 1%)
+   Start at  16:49:36
+   Duration  578ms (environment 60%, setup 18%, transform 15%, tests 6%, import 1%, worker 1%)
 
 GREEN exit=0
 === walk / RED ===
@@ -1173,8 +1220,8 @@ Error: Failed to resolve import "./walk" from "server/walk.test.ts". Does the fi
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:24
-   Duration  572ms (environment 64%, setup 20%, transform 16%, worker 1%)
+   Start at  16:49:37
+   Duration  575ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === walk / GREEN ===
@@ -1184,8 +1231,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  4 passed (4)
-   Start at  16:40:25
-   Duration  569ms (environment 61%, setup 18%, transform 15%, tests 5%, import 1%, worker 1%)
+   Start at  16:49:38
+   Duration  575ms (environment 61%, setup 18%, transform 15%, tests 5%, import 1%, worker 1%)
 
 GREEN exit=0
 === move / RED ===
@@ -1219,8 +1266,8 @@ Error: Failed to resolve import "./move" from "server/move.test.ts". Does the fi
 
  Test Files  1 failed (1)
       Tests  no tests
-   Start at  16:40:26
-   Duration  589ms (environment 64%, setup 19%, transform 16%, worker 1%)
+   Start at  16:49:39
+   Duration  585ms (environment 64%, setup 19%, transform 16%, worker 1%)
 
 RED exit=1
 === move / GREEN ===
@@ -1230,8 +1277,8 @@ RED exit=1
 
  Test Files  1 passed (1)
       Tests  5 passed (5)
-   Start at  16:40:28
-   Duration  589ms (environment 59%, setup 18%, transform 16%, tests 6%, import 1%, worker 1%)
+   Start at  16:49:41
+   Duration  579ms (environment 59%, setup 18%, transform 15%, tests 7%, import 1%, worker 1%)
 
 GREEN exit=0
-SUMMARY: 27 RED / 27 GREEN
+SUMMARY: 28 RED / 28 GREEN

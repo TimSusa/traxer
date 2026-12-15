@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { Locale } from "./enums";
 import {
 	EMPTY_WORKSPACE,
 	WORKSPACE_STORAGE_KEY,
@@ -21,7 +22,7 @@ function fakeStorage(): Storage {
 }
 
 describe("workspace persistence", () => {
-	it("round-trips source, active target and all chosen targets", () => {
+	it("round-trips the whole workspace including favourites and locale", () => {
 		const storage = fakeStorage();
 		saveWorkspaceState(
 			{
@@ -31,6 +32,7 @@ describe("workspace persistence", () => {
 				expandedSources: ["host", "group-local", "dir:/Volumes/Pioneer"],
 				expandedTargets: ["/Volumes/Pioneer/Sorted/A"],
 				favorites: ["/Volumes/Pioneer/House"],
+				locale: Locale.En,
 			},
 			storage,
 		);
@@ -41,6 +43,7 @@ describe("workspace persistence", () => {
 			expandedSources: ["host", "group-local", "dir:/Volumes/Pioneer"],
 			expandedTargets: ["/Volumes/Pioneer/Sorted/A"],
 			favorites: ["/Volumes/Pioneer/House"],
+			locale: Locale.En,
 		});
 	});
 	it("starts empty and tolerates corrupt, partial and legacy data", () => {
@@ -56,6 +59,7 @@ describe("workspace persistence", () => {
 			expandedSources: ["host"],
 			expandedTargets: [],
 			favorites: [],
+			locale: Locale.De,
 		});
 		storage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify({ targetPath: "/legacy" }));
 		expect(loadWorkspaceState(storage).targets).toEqual(["/legacy"]);
@@ -71,6 +75,7 @@ describe("workspace persistence", () => {
 					expandedSources: ["host"],
 					expandedTargets: [],
 					favorites: [],
+					locale: Locale.De,
 				},
 				null,
 			),

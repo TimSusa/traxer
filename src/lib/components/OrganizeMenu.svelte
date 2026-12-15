@@ -1,4 +1,6 @@
 <script lang="ts">
+import { getContext } from "svelte";
+import { I18N_CONTEXT, type I18nContext } from "../i18n";
 import { ContextMenuHeightPx, ContextMenuWidthPx, OrganizeMode } from "../enums";
 
 let {
@@ -29,6 +31,8 @@ let {
 	onClose: () => void;
 } = $props();
 
+const t = getContext<I18nContext>(I18N_CONTEXT).t;
+
 function onKeydown(event: KeyboardEvent): void {
 	if (event.key === "Escape") onClose();
 }
@@ -55,6 +59,7 @@ function onKeydown(event: KeyboardEvent): void {
 		class="context-item"
 		role="menuitem"
 		data-testid="menu-create-folder"
+		title={t("tooltipCreateFolder")}
 		onclick={() => onChoose(OrganizeMode.CreateFolder)}
 	>
 		<span>Neuen Ordner erstellen …</span>
@@ -65,6 +70,7 @@ function onKeydown(event: KeyboardEvent): void {
 		class="context-item"
 		role="menuitem"
 		data-testid="menu-move-existing"
+		title={t("tooltipMoveExisting")}
 		onclick={() => onChoose(OrganizeMode.MoveToExisting)}
 	>
 		<span>In vorhandenen Ordner verschieben …</span>
@@ -90,6 +96,7 @@ function onKeydown(event: KeyboardEvent): void {
 			class="context-item"
 			role="menuitem"
 			data-testid="menu-favorite"
+		title={t("addFavorite")}
 			onclick={onToggleFavorite}
 		>
 			<span>{favoriteActive ? "☆ Favorit entfernen" : "★ Als Favorit hinzufügen"}</span>
@@ -100,7 +107,7 @@ function onKeydown(event: KeyboardEvent): void {
 		type="button"
 		class="context-item"
 		role="menuitem"
-		title="Reveal in Finder"
+		title={t("tooltipReveal")}
 		data-testid="menu-reveal"
 		onclick={onReveal}
 	>

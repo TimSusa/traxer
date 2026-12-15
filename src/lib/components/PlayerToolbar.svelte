@@ -1,4 +1,6 @@
 <script lang="ts">
+import { getContext } from "svelte";
+import { I18N_CONTEXT, type I18nContext } from "../i18n";
 import { SwipeDirection } from "../enums";
 import { TimeMode } from "../enums";
 import {
@@ -43,6 +45,8 @@ let {
 	onSwipe: (direction: SwipeDirection) => void;
 } = $props();
 
+const t = getContext<I18nContext>(I18N_CONTEXT).t;
+
 function onVolumeInput(event: Event): void {
 	if (event.currentTarget instanceof HTMLInputElement) {
 		onVolume(clampVolume(Number(event.currentTarget.value)));
@@ -81,7 +85,7 @@ function onVolumeInput(event: Event): void {
 	<button
 		type="button"
 		class="tool-btn"
-		title="Stop"
+		title={t("tooltipStop")}
 		aria-label="Stop"
 		data-testid="stop-btn"
 		disabled={!enabled}
@@ -137,7 +141,7 @@ function onVolumeInput(event: Event): void {
 	<button
 		type="button"
 		class="tool-btn"
-		title="Undo (⌘Z)"
+		title={t("tooltipUndo")}
 		aria-label="Undo"
 		data-testid="toolbar-undo"
 		disabled={!undoEnabled}
@@ -159,14 +163,14 @@ function onVolumeInput(event: Event): void {
 		type="button"
 		class="autoplay-btn"
 		aria-pressed={autoplay}
-		title="Autoplay umschalten"
+		title={t("tooltipAutoplay")}
 		data-testid="autoplay-toggle"
 		onclick={onToggleAutoplay}>Autoplay {autoplay ? "an" : "aus"}</button
 	>
 	<button
 		type="button"
 		class="tool-btn tool-btn--remove"
-		title="Remove"
+		title={t("tooltipRemove")}
 		aria-label="Remove"
 		data-testid="swipe-left"
 		disabled={!enabled}
@@ -179,7 +183,7 @@ function onVolumeInput(event: Event): void {
 	<button
 		type="button"
 		class="tool-btn tool-btn--add"
-		title="Add"
+		title={t("tooltipAdd")}
 		aria-label="Add"
 		data-testid="swipe-right"
 		disabled={!enabled}

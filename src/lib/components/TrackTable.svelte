@@ -1,4 +1,6 @@
 <script lang="ts">
+import { getContext } from "svelte";
+import { I18N_CONTEXT, type I18nContext } from "../i18n";
 import {
 	BinFolderName,
 	LongPressMs,
@@ -63,6 +65,8 @@ let {
 	onRequestDurations: (ids: readonly string[]) => void;
 	missingText: string;
 } = $props();
+
+const t = getContext<I18nContext>(I18N_CONTEXT).t;
 
 let pathInput: HTMLInputElement | null = $state(null);
 let press: Press | null = $state(null);
@@ -220,7 +224,7 @@ function onWindowClick(event: MouseEvent): void {
 		<button
 			type="button"
 			class="path-copy__btn"
-			title="Ausgewählten Pfad kopieren"
+			title={t("tooltipCopyPath")}
 			aria-label="Ausgewählten Pfad kopieren"
 			data-testid="source-path-copy"
 			onclick={() => {
@@ -265,6 +269,7 @@ function onWindowClick(event: MouseEvent): void {
 									class="col-resizer"
 									aria-label={`${column.label}-Spaltenbreite ändern`}
 									data-testid={`col-resize-${column.key}`}
+								title={t("tooltipResizeColumn")}
 									onpointerdown={(event) => startResize(event, column.key)}
 								></button>
 							</div>
@@ -337,7 +342,7 @@ function onWindowClick(event: MouseEvent): void {
 								<button
 									type="button"
 									class="row-icon-btn row-icon-btn--remove"
-									title="Remove"
+									title={t("tooltipRemove")}
 									aria-label="Remove"
 									data-testid={`row-remove-${track.id}`}
 									onclick={() => onSwipeTrack(track, SwipeDirection.Left)}>−</button
@@ -345,7 +350,7 @@ function onWindowClick(event: MouseEvent): void {
 								<button
 									type="button"
 									class="row-icon-btn row-icon-btn--add"
-									title="Add"
+									title={t("tooltipAdd")}
 									aria-label="Add"
 									data-testid={`row-add-${track.id}`}
 									onclick={() => onAdd(track)}>+</button
@@ -353,7 +358,7 @@ function onWindowClick(event: MouseEvent): void {
 								<button
 									type="button"
 									class="row-icon-btn"
-									title="Mehr · in Ordner verschieben"
+									title={t("tooltipMenu")}
 									aria-label="Kontextmenü öffnen"
 									data-testid={`row-menu-${track.id}`}
 									onclick={(event) => {

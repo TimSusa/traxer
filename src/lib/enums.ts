@@ -27,6 +27,12 @@ export type SourceNodeKind = (typeof SourceNodeKind)[keyof typeof SourceNodeKind
 export const NavigationDirection = { Up: "up", Down: "down" } as const;
 export type NavigationDirection = (typeof NavigationDirection)[keyof typeof NavigationDirection];
 
+export const Locale = {
+	De: "de",
+	En: "en",
+} as const;
+export type Locale = (typeof Locale)[keyof typeof Locale];
+
 export const OrganizeMode = {
 	CreateFolder: "create-folder",
 	MoveToExisting: "move-to-existing",
@@ -78,6 +84,7 @@ export const EventKind = {
 	FavoriteAdded: "favorite-added",
 	FavoriteRemoved: "favorite-removed",
 	FavoritesChecked: "favorites-checked",
+	LocaleChanged: "locale-changed",
 	TargetFolderSelected: "target-folder-selected",
 	TrackDropped: "track-dropped",
 	WaveformReady: "waveform-ready",
@@ -162,6 +169,7 @@ export const Requirement = {
 	R65: "R-65",
 	R66: "R-66",
 	R67: "R-67",
+	R68: "R-68",
 } as const;
 export type Requirement = (typeof Requirement)[keyof typeof Requirement];
 

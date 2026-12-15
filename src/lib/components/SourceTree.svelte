@@ -1,4 +1,6 @@
 <script lang="ts">
+import { getContext } from "svelte";
+import { I18N_CONTEXT, type I18nContext } from "../i18n";
 import { untrack } from "svelte";
 import { MaxTreeRows, SourceNodeKind } from "../enums";
 import { SourceNodeKindLabel } from "../labels";
@@ -16,6 +18,8 @@ let {
 	initialExpanded = ["host"],
 	restorePath = null,
 	favorites = [],
+	sidebarOpen = true,
+	onToggleSidebar,
 	onToggleFavorite,
 	onExpandedChange,
 	onBrowse,
@@ -33,6 +37,8 @@ let {
 	initialExpanded?: readonly string[];
 	restorePath?: string | null | undefined;
 	favorites?: readonly string[] | undefined;
+	sidebarOpen?: boolean | undefined;
+	onToggleSidebar?: (() => void) | undefined;
 	onToggleFavorite?: ((node: SourceNode) => void) | undefined;
 	onExpandedChange?: ((ids: readonly string[]) => void) | undefined;
 	onBrowse: (node: SourceNode) => Promise<readonly SourceNode[]>;
@@ -41,6 +47,8 @@ let {
 	onError: (message: string) => void;
 	onContextMenu?: (node: SourceNode, x: number, y: number) => void;
 } = $props();
+
+const t = getContext<I18nContext>(I18N_CONTEXT).t;
 
 let expanded: string[] = $state(untrack(() => [...initialExpanded]));
 let restoredPath: string | null = $state(null);
@@ -194,6 +202,17 @@ $effect(() => {
 	<div class="panel__head">
 		<h2 class="panel__title">{title}</h2>
 		<span class="folder-count">{mountedCount}</span>
+		{#if onToggleSidebar}
+			<button
+				type="button"
+				class="tree-head-toggle"
+				data-testid="sidebar-toggle"
+				aria-label={t("sources")}
+				aria-pressed={sidebarOpen}
+				title={t(sidebarOpen ? "hideSidebar" : "showSidebar")}
+				onclick={onToggleSidebar}>☰</button
+			>
+		{/if}
 	</div>
 {/if}
 
@@ -202,7 +221,7 @@ $effect(() => {
 		<input
 			class="input"
 			type="search"
-			placeholder="Ordner suchen (min. 2 Zeichen)"
+			placeholder={t("tooltipSearch")}
 			bind:value={query}
 			data-testid="picker-search"
 			aria-label="Ordner suchen"
@@ -242,6 +261,7 @@ $effect(() => {
 					class="tree-chevron"
 					aria-label={`${row.node.name} ${expanded.includes(row.node.id) ? "zuklappen" : "aufklappen"}`}
 					aria-expanded={expanded.includes(row.node.id)}
+					title={t(expanded.includes(row.node.id) ? "tooltipCollapse" : "tooltipExpand")}
 					data-testid={`${testId}-expand-${row.node.id}`}
 					onclick={() => void toggle(row.node)}
 				><DisclosureIcon open={expanded.includes(row.node.id)} /></button>

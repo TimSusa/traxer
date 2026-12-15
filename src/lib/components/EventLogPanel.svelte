@@ -1,8 +1,12 @@
 <script lang="ts">
+import { getContext } from "svelte";
+import { I18N_CONTEXT, type I18nContext } from "../i18n";
 import { formatEvent } from "../events";
 import type { AppEvent } from "../types";
 
 let { events, onTrigger }: { events: readonly AppEvent[]; onTrigger: () => void } = $props();
+
+const t = getContext<I18nContext>(I18N_CONTEXT).t;
 
 let newest = $derived(events.length > 0 ? events[events.length - 1] : undefined);
 </script>
@@ -10,7 +14,7 @@ let newest = $derived(events.length > 0 ? events[events.length - 1] : undefined)
 <section class="panel">
 	<div class="panel__head">
 		<h2 class="panel__title">Ereignisse · Event + Provider</h2>
-		<button type="button" class="btn btn--tiny btn--ghost" data-testid="trigger-btn" onclick={onTrigger}>
+		<button type="button" class="btn btn--tiny btn--ghost" data-testid="trigger-btn" title={t("tooltipRefreshEvents")} onclick={onTrigger}>
 			Trigger
 		</button>
 	</div>
