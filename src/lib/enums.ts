@@ -155,6 +155,8 @@ export const Requirement = {
 	R61: "R-61",
 	R62: "R-62",
 	R63: "R-63",
+	R64: "R-64",
+	R65: "R-65",
 } as const;
 export type Requirement = (typeof Requirement)[keyof typeof Requirement];
 

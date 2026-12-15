@@ -201,10 +201,10 @@ shared between server and client.
 | ---------------- | ------------------------------------------------------ |
 | Biome            | 90 files, 0 errors / 0 warnings                        |
 | Typecheck        | `tsc --noEmit` + `svelte-check`, 0 errors / 0 warnings |
-| Tests            | 27 test files / 106 tests (real temporary filesystems) |
-| Production build | 173.41 kB JS (gzip 57.81 kB)                           |
+| Tests            | 27 test files / 107 tests (real temporary filesystems) |
+| Production build | 173.43 kB JS (gzip 57.82 kB)                           |
 | TDD replay       | 26 modules, 26 RED / 26 GREEN                          |
-| Requirements     | 63 user requirements + 6 non-functional                |
+| Requirements     | 65 user requirements + 6 non-functional                |
 
 Evidence: `verification/tdd-transcript.txt`, `verification/p1-evidence.md`,
 `STRATEGY.md`. Run `npm run verify` locally to reproduce the gate output. Live browser passes at 1648×900
@@ -263,3 +263,16 @@ host machine.
 
 `open -R` is used for "Reveal in Finder" on macOS, `explorer /select,` on Windows
 and `xdg-open` on Linux (`revealInvocation()`).
+
+### macOS app: `/Applications` and the Dock
+
+`traxer-<version>-mac-app.zip` contains **`Traxer.app`**: drag it into
+`/Applications`, start it from Launchpad/Spotlight, and it runs with its own
+**Dock icon** (right-click → _Keep in Dock_ to pin it). It is a standard
+`.app` bundle (`Contents/Info.plist`, executable launcher in `Contents/MacOS`,
+generated `traxer.icns`) — no Electron, no admin rights, no system-wide
+installer. It needs Bun 1.3+ and opens the browser automatically.
+
+Because the bundle is not signed with a paid Developer ID, a downloaded copy
+needs a one-time **right-click → Open** (or
+`xattr -dr com.apple.quarantine /Applications/Traxer.app`).

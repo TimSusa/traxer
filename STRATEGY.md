@@ -126,7 +126,7 @@ undo; traversal rejected; all gates green; real-FS evidence on disk. **MET.**
 
 ## 6. YAGNI verdict — explicit tally
 
-Counted: **63 user requirements + 6 non-functional = 69**. P1 covers **63/63** and **6/6**
+Counted: **65 user requirements + 6 non-functional = 71**. P1 covers **65/65** and **6/6**
 with real filesystem data. **0 dropped. 18 YAGNI items rejected** (12 product scopes +
 5 discarded implementation options in 8b/8c + frequency-selective controls, deliberately
 not built). **5 decisions recorded (4 resolved, 1 open); only OD-5 is shown in the GUI.
@@ -691,3 +691,18 @@ runs `npm run verify`, computes the next version from `v*` tags and conventional
 commits, renders a grouped changelog and publishes with `gh release create`.
 `public/` ships the PWA manifest and generated icons so no build-time icon generator
 is needed in CI.
+
+## R-65: installable macOS `.app` (evaluated)
+
+| Option                                                                     | Verdict                 | Why                                                                                                                                                                                              |
+| -------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Traxer.app` bundle with `Info.plist` + shell launcher + generated `.icns` | **JA**                  | A macOS app is just a folder. Double-click from `/Applications`, Dock icon, no Xcode, no Electron, no signing for local use. Built entirely from portable files, so CI on Ubuntu can produce it. |
+| `.dmg` / `.pkg` with drag-to-Applications UI                               | **NEIN (YAGNI)**        | Needs macOS-only `hdiutil`/`pkgbuild` (CI is on Linux) and adds no function over a zip with an `.app` inside.                                                                                    |
+| Developer-ID signing + notarization                                        | **NEIN (YAGNI)**        | Requires a paid Apple Developer account and CI secrets. A one-time right-click → Open is enough for a locally installed tool.                                                                    |
+| Dock pinning                                                               | **JA (macOS standard)** | `LSUIElement=false` + `CFBundleIconFile`; the user pins it via the Dock menu.                                                                                                                    |
+
+`scripts/generate_icns.py` renders the icon at all Apple sizes with the Python
+stdlib and calls `iconutil`; `scripts/launchers/traxer.icns` is committed so the Linux CI
+only packages it. `scripts/package_release.py` writes the SemVer into
+`CFBundleShortVersionString`/`CFBundleVersion` and produces
+`traxer-<version>-mac-app.zip`.

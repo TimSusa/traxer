@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
@@ -6,6 +6,25 @@ import { DEMO_ROOT } from "./config";
 import { browseFolders, listSources, parseMountOutput, resolveSource } from "./mounts";
 
 describe("host mount enumeration", () => {
+	let createdDemo = false;
+
+	beforeAll(async () => {
+		try {
+			await fs.access(DEMO_ROOT);
+			return; // a real demo library is present locally — do not touch it
+		} catch {
+			createdDemo = true;
+		}
+		for (const genre of ["Ambient", "Rock", "Jazz"]) {
+			await fs.mkdir(path.join(DEMO_ROOT, genre), { recursive: true });
+			await fs.writeFile(path.join(DEMO_ROOT, genre, "sample.mp3"), "x");
+		}
+	});
+
+	afterAll(async () => {
+		if (createdDemo) await fs.rm(DEMO_ROOT, { recursive: true, force: true });
+	});
+
 	it("parses the macOS mount table into fs types", () => {
 		const records = parseMountOutput(
 			"/dev/disk4s1 on /Volumes/Pioneer (exfat, local, noowners)\n" +

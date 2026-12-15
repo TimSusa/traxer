@@ -1,4 +1,5 @@
 """Build portable release bundles with the Python stdlib only."""
+import os
 import shutil
 import sys
 import tarfile
@@ -17,21 +18,46 @@ VARIANTS = {
 }
 
 
+def copy_payload(destination: Path) -> None:
+    shutil.copytree(ROOT / "dist", destination / "dist")
+    for folder in ("server", "src"):
+        shutil.copytree(ROOT / folder, destination / folder, ignore=shutil.ignore_patterns("__pycache__", "*.log"))
+    (destination / "scripts").mkdir()
+    shutil.copy2(ROOT / "scripts" / "generate-fixtures.py", destination / "scripts" / "generate-fixtures.py")
+    for name in ("package.json", "package-lock.json", "README.md", "LICENSE"):
+        shutil.copy2(ROOT / name, destination / name)
+
+
 def build_stage(version: str, variant: str, launcher: str, install_doc: str) -> Path:
     stage = OUT / f"traxer-{version}-{variant}"
     if stage.exists():
         shutil.rmtree(stage)
     stage.mkdir(parents=True)
-    shutil.copytree(ROOT / "dist", stage / "dist")
-    for folder in ("server", "src"):
-        shutil.copytree(ROOT / folder, stage / folder, ignore=shutil.ignore_patterns("__pycache__", "*.log"))
-    (stage / "scripts").mkdir()
-    shutil.copy2(ROOT / "scripts" / "generate-fixtures.py", stage / "scripts" / "generate-fixtures.py")
-    for name in ("package.json", "package-lock.json", "README.md", "LICENSE"):
-        shutil.copy2(ROOT / name, stage / name)
+    copy_payload(stage)
     shutil.copy2(LAUNCHERS / launcher, stage / launcher)
     shutil.copy2(LAUNCHERS / install_doc, stage / "INSTALL.md")
     return stage
+
+
+def build_app(version: str) -> None:
+    """Traxer.app: double-clickable, dock icon, drag into /Applications."""
+    app = OUT / "Traxer.app"
+    if app.exists():
+        shutil.rmtree(app)
+    shutil.copytree(LAUNCHERS / "Traxer.app", app)
+    resources = app / "Contents" / "Resources"
+    resources.mkdir(parents=True, exist_ok=True)
+    copy_payload(resources)
+    shutil.copy2(LAUNCHERS / "traxer.icns", resources / "traxer.icns")
+    plist = app / "Contents" / "Info.plist"
+    plist.write_text(plist.read_text(encoding="utf-8").replace("0.0.0", version), encoding="utf-8")
+    os.chmod(app / "Contents" / "MacOS" / "traxer", 0o755)
+    archive_path = OUT / f"traxer-{version}-mac-app.zip"
+    with zipfile.ZipFile(archive_path, "w", zipfile.ZIP_DEFLATED) as archive:
+        for file in sorted(app.rglob("*")):
+            if file.is_file():
+                archive.write(file, file.relative_to(OUT))
+
 
 
 def main() -> None:
@@ -61,6 +87,7 @@ def main() -> None:
         for file in sorted(universal.rglob("*")):
             if file.is_file():
                 archive.write(file, file.relative_to(OUT))
+    build_app(version)
     for artifact in sorted(OUT.glob("traxer-*.zip")) + sorted(OUT.glob("traxer-*.tar.gz")):
         print(f"{artifact.name}  {artifact.stat().st_size} bytes")
 

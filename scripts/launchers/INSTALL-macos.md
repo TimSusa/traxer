@@ -1,18 +1,33 @@
-# Traxer — macos
+# Traxer — macOS
 
-1. Install **Bun 1.3+** from https://bun.sh if it is not on your machine yet.
-2. Double-click **start-mac.command** (or run it from a terminal). It starts the host API
-   on port 8787 and opens http://127.0.0.1:8787 in your browser.
-3. In the app, pick a source folder from the left tree and add a destination with `+`.
+## Install into /Applications
 
-No installer writes to your system: everything stays inside this folder.
-Your music is never uploaded anywhere — the server only reads the folders you select.
+1. Download `traxer-<version>-mac-app.zip` and unzip it.
+2. Drag **Traxer.app** into your `/Applications` folder.
+3. Start it from Launchpad, Spotlight or the Dock. It shows a Dock icon while
+   running; right-click the icon → **Options → Keep in Dock** to pin it.
+4. The launcher starts the host API on port 8787 and opens
+   http://127.0.0.1:8787 in your browser. In the app pick a source folder on the
+   left and add a destination with `+`.
 
-## iPad / mobile
+`Traxer.app` needs **Bun 1.3+** (https://bun.sh) on the machine. It is a plain
+`.app` bundle — no Electron, no system-wide installer, nothing written outside
+this app folder.
 
-There is no native iOS installer. On the iPad open **Safari** on the same network,
-go to `http://<host-lan-ip>:8787`, tap **Share → Add to Home Screen**. Traxer then
-launches as a standalone app (PWA manifest + icons are bundled). The host must stay
-running on your computer.
+**First launch after downloading:** Gatekeeper may say the app is from an
+unidentified developer because it is not signed with a paid Developer ID.
+Right-click `Traxer.app` → **Open** → **Open** (or run
+`xattr -dr com.apple.quarantine /Applications/Traxer.app`). This is a one-time
+step; a locally generated copy has no quarantine at all.
 
-The OS provides the drive/share mount; Traxer never asks you to type a path.
+## Alternative (no /Applications)
+
+`traxer-<version>-macos.zip` contains `start-mac.command`: double-click it from
+any folder to start the host without installing an app.
+
+## iPad
+
+On the same network, open Safari at `http://<host-lan-ip>:8787` and use
+**Share → Add to Home Screen**. The host must keep running.
+
+Your music never leaves the host machine.
