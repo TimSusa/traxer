@@ -10,7 +10,9 @@
    http://127.0.0.1:8787 in your browser. In the app pick a source folder on the
    left and add a destination with `+`.
 
-`Traxer.app` needs **Bun 1.3+** (https://bun.sh) on the machine. It is a plain
+`Traxer.app` needs **Bun 1.3+** (https://bun.sh) on the machine; the launcher
+finds it in `~/.bun/bin`, `/opt/homebrew/bin` and `/usr/local/bin`, so a
+Finder double-click works without a terminal `PATH`. It is a plain
 `.app` bundle — no Electron, no system-wide installer, nothing written outside
 this app folder.
 
