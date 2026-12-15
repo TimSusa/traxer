@@ -1,0 +1,34 @@
+{
+	"name": "traxer",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite --host 0.0.0.0 --port 5181",
+		"dev:api": "bun server/index.ts",
+		"start": "bun server/index.ts",
+		"build": "vite build",
+		"preview": "vite preview --host 127.0.0.1 --port 5181",
+		"typecheck": "tsc --noEmit && svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run",
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
+		"verify": "biome check . && npm run typecheck && npm test && npm run build"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
+		"@sveltejs/vite-plugin-svelte": "7.3.3",
+		"@testing-library/jest-dom": "8.0.0",
+		"@testing-library/svelte": "5.4.2",
+		"@types/node": "^24.0.0",
+		"jsdom": "31.3.0",
+		"svelte": "5.61.1",
+		"svelte-check": "4.8.1",
+		"typescript": "5.9.3",
+		"vite": "8.4.3",
+		"vitest": "5.1.2"
+	},
+	"dependencies": {
+		"wavesurfer.js": "^8.1.2"
+	}
+}

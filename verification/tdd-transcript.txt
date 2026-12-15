@@ -1,0 +1,1192 @@
+Traxer P1 - replayable RED/GREEN transcript
+Command: npx vitest run <testfile>  (impl temporarily renamed to <file>.hidden for RED)
+
+=== enums / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/enums.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/enums.test.ts [ src/lib/enums.test.ts ]
+Error: Failed to resolve import "./enums" from "src/lib/enums.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/enums.test.ts:9:7
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { BinFolderName, Decision, ProviderId, Requirement, SwipeDirection, decisionForDirection } from "./enums";
+     |                                                                                                          ^
+  3  |  describe("enums", () => {
+  4  |  	it("maps left to reject and right to keep", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:20
+   Duration  573ms (environment 64%, setup 19%, transform 17%, worker 1%)
+
+RED exit=1
+=== enums / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:46:21
+   Duration  536ms (environment 64%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== track / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/track.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/track.test.ts [ src/lib/track.test.ts ]
+Error: Failed to resolve import "./track" from "src/lib/track.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/track.test.ts:3:74
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { BinFolderName } from "./enums";
+  3  |  import { AUDIO_EXTENSIONS, binPathFor, formatDuration, isAudioFile } from "./track";
+     |                                                                             ^
+  4  |  describe("track", () => {
+  5  |  	it("recognises common audio formats case-insensitively", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:23
+   Duration  554ms (environment 64%, setup 20%, transform 16%, worker 1%)
+
+RED exit=1
+=== track / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:46:24
+   Duration  547ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== tree / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/tree.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/tree.test.ts [ src/lib/tree.test.ts ]
+Error: Failed to resolve import "./tree" from "src/lib/tree.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/tree.test.ts:3:31
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { FolderId } from "./enums";
+  3  |  import { tracksInFolder } from "./tree";
+     |                                  ^
+  4  |  import { makeFolder, makeTrack } from "../test/fixtures";
+  5  |  const nodes = [
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:25
+   Duration  567ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== tree / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:46:26
+   Duration  549ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%, import 1%)
+
+GREEN exit=0
+=== organize / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/organize.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/organize.test.ts [ src/lib/organize.test.ts ]
+Error: Failed to resolve import "./organize" from "src/lib/organize.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/organize.test.ts:3:71
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { FolderId, MoveTargetKind, OrganizeMode, Requirement } from "./enums";
+  3  |  import { buildOrganizePlan, childrenIn, descendantsIn, folderIn } from "./organize";
+     |                                                                          ^
+  4  |  import { makeFolder } from "../test/fixtures";
+  5  |  const nodes = [
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:27
+   Duration  568ms (environment 64%, setup 20%, transform 16%, worker 1%)
+
+RED exit=1
+=== organize / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:46:28
+   Duration  549ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== provider / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/provider.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/provider.test.ts [ src/lib/provider.test.ts ]
+Error: Failed to resolve import "./provider" from "src/lib/provider.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/provider.test.ts:3:45
+  1  |  import { afterEach, describe, expect, it, vi } from "vitest";
+  2  |  import { MoveTargetKind, OrganizeMode, ProviderId } from "./enums";
+  3  |  import { API_BASE, createHttpProvider } from "./provider";
+     |                                                ^
+  4  |  import { makeTrack } from "../test/fixtures";
+  5  |  function stub(body, pathOf = () => body) {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:29
+   Duration  567ms (environment 64%, setup 20%, transform 16%, worker 1%)
+
+RED exit=1
+=== provider / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:46:31
+   Duration  552ms (environment 63%, setup 19%, transform 16%, tests 1%, import 1%, worker 1%)
+
+GREEN exit=0
+=== decisions / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/decisions.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/decisions.test.ts [ src/lib/decisions.test.ts ]
+Error: Failed to resolve import "./decisions" from "src/lib/decisions.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/decisions.test.ts:15:7
+  2  |  import { Decision, ProviderId, TrackStatus } from "./enums";
+  3  |  import { makeTrack } from "../test/fixtures";
+  4  |  ...tUndecided, statsFor, statusFor, undo, withoutMoved } from "./decisions";
+     |                                                                 ^
+  5  |  const tracks = [
+  6  |  	makeTrack({ id: "a" }),
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:32
+   Duration  562ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== decisions / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  15:46:33
+   Duration  553ms (environment 63%, setup 19%, transform 16%, tests 1%, import 1%, worker 1%)
+
+GREEN exit=0
+=== events / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/events.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/events.test.ts [ src/lib/events.test.ts ]
+Error: Failed to resolve import "./events" from "src/lib/events.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/events.test.ts:3:41
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { EventKind, EventLogLimit, ProviderId } from "./enums";
+  3  |  import { appendEvent, formatEvent } from "./events";
+     |                                            ^
+  4  |  describe("event log", () => {
+  5  |  	it("appends events with an increasing sequence and the provider id", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:34
+   Duration  565ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== events / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:46:35
+   Duration  547ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== deferred / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/deferred.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/deferred.test.ts [ src/lib/deferred.test.ts ]
+Error: Failed to resolve import "./deferred" from "src/lib/deferred.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/deferred.test.ts:3:66
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { DeferredStatus, ProviderId, Requirement } from "./enums";
+  3  |  import { ACTIVE_PROVIDER_ID, DEFERRED, missingRequirements } from "./deferred";
+     |                                                                     ^
+  4  |  describe("deferred decisions", () => {
+  5  |  	it("pins the active provider to the real HTTP provider", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:36
+   Duration  563ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== deferred / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:46:37
+   Duration  549ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== labels / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/labels.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/labels.test.ts [ src/lib/labels.test.ts ]
+Error: Failed to resolve import "./labels" from "src/lib/labels.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/labels.test.ts:3:76
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { Decision, SourceNodeKind, SwipeDirection, TrackStatus } from "./enums";
+  3  |  import { DecisionLabel, SourceNodeKindLabel, StatusLabel, SwipeLabel } from "./labels";
+     |                                                                               ^
+  4  |  describe("labels", () => {
+  5  |  	it("labels every source node kind", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:39
+   Duration  568ms (environment 64%, setup 20%, transform 16%, worker 1%)
+
+RED exit=1
+=== labels / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:46:40
+   Duration  542ms (environment 65%, setup 19%, transform 15%, worker 1%, tests 1%)
+
+GREEN exit=0
+=== navigation / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/navigation.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/navigation.test.ts [ src/lib/navigation.test.ts ]
+Error: Failed to resolve import "./navigation" from "src/lib/navigation.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/navigation.test.ts:3:54
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { NavigationDirection, Requirement } from "./enums";
+  3  |  import { isFormTarget, sourceIdOf, stepTrackId } from "./navigation";
+     |                                                         ^
+  4  |  import { makeTrack } from "../test/fixtures";
+  5  |  const tracks = [
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:41
+   Duration  564ms (environment 65%, setup 19%, transform 15%, worker 1%)
+
+RED exit=1
+=== navigation / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  15:46:42
+   Duration  557ms (environment 62%, setup 19%, transform 16%, tests 2%, worker 1%)
+
+GREEN exit=0
+=== source-tree / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/source-tree.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/source-tree.test.ts [ src/lib/source-tree.test.ts ]
+Error: Failed to resolve import "./source-tree" from "src/lib/source-tree.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/source-tree.test.ts:3:60
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { MaxTreeRows, SourceNodeKind } from "./enums";
+  3  |  import { flattenFolders, flattenSources, isBrowsable } from "./source-tree";
+     |                                                               ^
+  4  |  import { makeFolder, makeSource } from "../test/fixtures";
+  5  |  const sources = [
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:43
+   Duration  569ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== source-tree / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  15:46:44
+   Duration  560ms (environment 62%, setup 19%, transform 16%, tests 3%, worker 1%, import 1%)
+
+GREEN exit=0
+=== playback-policy / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/playback-policy.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/playback-policy.test.ts [ src/lib/playback-policy.test.ts ]
+Error: Failed to resolve import "./playback-policy" from "src/lib/playback-policy.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/playback-policy.test.ts:2:40
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { seekStart, startOnReady } from "./playback-policy";
+     |                                           ^
+  3  |  describe("playback policy", () => {
+  4  |  	it("starts from the beginning only when autoplay is on", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:45
+   Duration  568ms (environment 64%, setup 20%, transform 16%, worker 1%)
+
+RED exit=1
+=== playback-policy / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:46:47
+   Duration  547ms (environment 64%, setup 19%, transform 15%, worker 1%, tests 1%)
+
+GREEN exit=0
+=== scan-progress / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/scan-progress.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/scan-progress.test.ts [ src/lib/scan-progress.test.ts ]
+Error: Failed to resolve import "./scan-progress" from "src/lib/scan-progress.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/scan-progress.test.ts:3:73
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { MaxWalkDirs } from "./enums";
+  3  |  import { EMPTY_SCAN_PROGRESS, formatScanProgress, progressPercent } from "./scan-progress";
+     |                                                                            ^
+  4  |  describe("scan progress", () => {
+  5  |  	it("starts at zero and stays within 0..100", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:48
+   Duration  570ms (environment 64%, setup 20%, transform 16%, worker 1%)
+
+RED exit=1
+=== scan-progress / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:46:49
+   Duration  548ms (environment 63%, setup 19%, transform 16%, worker 1%, tests 1%)
+
+GREEN exit=0
+=== virtual-window / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/virtual-window.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/virtual-window.test.ts [ src/lib/virtual-window.test.ts ]
+Error: Failed to resolve import "./virtual-window" from "src/lib/virtual-window.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/virtual-window.test.ts:3:30
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { VirtualOverscan, VirtualRowHeightPx } from "./enums";
+  3  |  import { virtualWindow } from "./virtual-window";
+     |                                 ^
+  4  |  const H = VirtualRowHeightPx;
+  5  |  const O = VirtualOverscan;
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:50
+   Duration  566ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== virtual-window / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:46:51
+   Duration  547ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== player-state / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/player-state.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/player-state.test.ts [ src/lib/player-state.test.ts ]
+Error: Failed to resolve import "./player-state" from "src/lib/player-state.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/player-state.test.ts:8:7
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { clampVolume, formatClock, formatRemaining, playPauseLabel, volumePercent } from "./player-state";
+     |                                                                                            ^
+  3  |  describe("player state", () => {
+  4  |  	it("clamps volume into 0..1 and rejects NaN", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:52
+   Duration  568ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== player-state / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:46:53
+   Duration  548ms (environment 64%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== keyboard / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/keyboard.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/keyboard.test.ts [ src/lib/keyboard.test.ts ]
+Error: Failed to resolve import "./keyboard" from "src/lib/keyboard.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/keyboard.test.ts:2:47
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { KeyboardAction, keyboardAction } from "./keyboard";
+     |                                                  ^
+  3  |  describe("keyboard mapping", () => {
+  4  |  	it("moves the track cursor with up/down", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:54
+   Duration  563ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== keyboard / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  15:46:56
+   Duration  547ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== reveal / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/reveal.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/reveal.test.ts [ src/lib/reveal.test.ts ]
+Error: Failed to resolve import "./reveal" from "src/lib/reveal.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/reveal.test.ts:2:42
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { resolveReveal, revealArgs } from "./reveal";
+     |                                             ^
+  3  |  const roots = ["/Volumes/Pioneer", "/Users/tim/demo-library"];
+  4  |  const index = new Map([["ino-1", "/Volumes/Pioneer/House/A.mp3"]]);
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:57
+   Duration  558ms (environment 66%, setup 19%, transform 15%, worker 1%)
+
+RED exit=1
+=== reveal / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:46:58
+   Duration  551ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== target-folders / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/target-folders.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/target-folders.test.ts [ src/lib/target-folders.test.ts ]
+Error: Failed to resolve import "./target-folders" from "src/lib/target-folders.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/target-folders.test.ts:3:69
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { FolderId } from "./enums";
+  3  |  import { resolveTargetChoice, sourcePathFromId, targetFolders } from "./target-folders";
+     |                                                                        ^
+  4  |  import { makeFolder } from "../test/fixtures";
+  5  |  describe("target folders", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:46:59
+   Duration  562ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== target-folders / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:47:00
+   Duration  558ms (environment 62%, setup 19%, transform 16%, tests 2%, worker 1%)
+
+GREEN exit=0
+=== workspace-state / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/workspace-state.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/workspace-state.test.ts [ src/lib/workspace-state.test.ts ]
+Error: Failed to resolve import "./workspace-state" from "src/lib/workspace-state.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/workspace-state.test.ts:7:7
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { EMPTY_WORKSPACE, WORKSPACE_STORAGE_KEY, loadWorkspaceState, saveWorkspaceState } from "./workspace-state";
+     |                                                                                                  ^
+  3  |  function fakeStorage() {
+  4  |  	const data = new Map();
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:47:01
+   Duration  564ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== workspace-state / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:47:02
+   Duration  554ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== folder-info / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ server/folder-info.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/folder-info.test.ts [ server/folder-info.test.ts ]
+Error: Failed to resolve import "./folder-info.ts" from "server/folder-info.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/server/folder-info.test.ts:5:31
+  3  |  import path from "node:path";
+  4  |  import { describe, expect, it } from "vitest";
+  5  |  import { readFolderInfo } from "./folder-info.ts";
+     |                                  ^
+  6  |  describe("readFolderInfo", () => {
+  7  |  	it("counts and lists direct audio files, ignoring hidden, non-audio and nested entries", async () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:47:04
+   Duration  569ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== folder-info / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:47:05
+   Duration  564ms (environment 61%, setup 18%, transform 16%, tests 4%, import 1%, worker 1%)
+
+GREEN exit=0
+=== move-log / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ server/move-log.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/move-log.test.ts [ server/move-log.test.ts ]
+Error: Failed to resolve import "./move-log.ts" from "server/move-log.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/server/move-log.test.ts:5:52
+  2  |  import { describe, expect, it } from "vitest";
+  3  |  import { ProviderId } from "../src/lib/enums.ts";
+  4  |  import { forgetMoves, originFor, recordMoves } from "./move-log.ts";
+     |                                                       ^
+  5  |  const root = "/Users/me/Music";
+  6  |  function receipt(to) {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:47:06
+   Duration  582ms (environment 64%, setup 20%, transform 16%, worker 1%)
+
+RED exit=1
+=== move-log / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:47:07
+   Duration  553ms (environment 63%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== preview / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/preview.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/preview.test.ts [ src/lib/preview.test.ts ]
+Error: Failed to resolve import "./preview" from "src/lib/preview.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/preview.test.ts:2:50
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { fileNameFromPath, mediaUrlForPath } from "./preview";
+     |                                                     ^
+  3  |  describe("mediaUrlForPath", () => {
+  4  |  	it("builds an encoded path-based media url for destination previews", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:47:08
+   Duration  567ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== preview / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  15:47:09
+   Duration  546ms (environment 64%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== columns / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ src/lib/columns.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/columns.test.ts [ src/lib/columns.test.ts ]
+Error: Failed to resolve import "./columns" from "src/lib/columns.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/src/lib/columns.test.ts:2:29
+  1  |  import { describe, expect, it } from "vitest";
+  2  |  import { resizeColumn } from "./columns";
+     |                                ^
+  3  |  describe("resizeColumn", () => {
+  4  |  	it("widens a column by the horizontal drag delta", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:47:10
+   Duration  578ms (environment 64%, setup 19%, transform 16%, worker 1%)
+
+RED exit=1
+=== columns / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  15:47:12
+   Duration  573ms (environment 64%, setup 19%, transform 16%, tests 1%, worker 1%)
+
+GREEN exit=0
+=== mounts / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ server/mounts.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/mounts.test.ts [ server/mounts.test.ts ]
+Error: Failed to resolve import "./mounts" from "server/mounts.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/server/mounts.test.ts:6:76
+  4  |  import path from "node:path";
+  5  |  import { DEMO_ROOT } from "./config";
+  6  |  import { browseFolders, listSources, parseMountOutput, resolveSource } from "./mounts";
+     |                                                                               ^
+  7  |  describe("host mount enumeration", () => {
+  8  |  	it("parses the macOS mount table into fs types", () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:47:13
+   Duration  570ms (environment 64%, setup 20%, transform 16%, worker 1%)
+
+RED exit=1
+=== mounts / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:47:14
+   Duration  574ms (environment 60%, setup 18%, transform 15%, tests 6%, import 1%, worker 1%)
+
+GREEN exit=0
+=== walk / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ server/walk.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/walk.test.ts [ server/walk.test.ts ]
+Error: Failed to resolve import "./walk" from "server/walk.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/server/walk.test.ts:6:69
+  4  |  import { FolderId } from "../src/lib/enums";
+  5  |  import { cleanTempLibrary, makeTempLibrary } from "./test-helpers";
+  6  |  import { folderDepth, insideRoot, parentFolderId, walkLibrary } from "./walk";
+     |                                                                        ^
+  7  |  const roots = [];
+  8  |  afterEach(async () => {
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:47:15
+   Duration  565ms (environment 64%, setup 20%, transform 16%, worker 1%)
+
+RED exit=1
+=== walk / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  15:47:16
+   Duration  572ms (environment 60%, setup 18%, transform 16%, tests 5%, import 1%, worker 1%)
+
+GREEN exit=0
+=== move / RED ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+ ❯ server/move.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/move.test.ts [ server/move.test.ts ]
+Error: Failed to resolve import "./move" from "server/move.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/timsusawork/dev/traxer/server/move.test.ts:5:55
+  3  |  import path from "node:path";
+  4  |  import { BinFolderName, MoveTargetKind, ProviderId } from "../src/lib/enums";
+  5  |  import { applyMove, undoMoves } from "./move";
+     |                                        ^
+  6  |  import { cleanTempLibrary, makeTempLibrary } from "./test-helpers";
+  7  |  import { walkLibrary } from "./walk";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:8835:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:8832:14
+ ❯ resolveId node_modules/vite/dist/node/chunks/node.js:27797:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27896:23
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27869:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:8601:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:19099:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:47:17
+   Duration  579ms (environment 65%, setup 20%, transform 15%, worker 1%)
+
+RED exit=1
+=== move / GREEN ===
+
+ RUN  v5.1.2 /Users/timsusawork/dev/traxer
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  15:47:19
+   Duration  584ms (environment 59%, setup 18%, transform 16%, tests 7%, import 1%, worker 1%)
+
+GREEN exit=0
+SUMMARY: 26 RED / 26 GREEN

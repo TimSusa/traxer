@@ -1,0 +1,42 @@
+import { describe, expect, it } from "vitest";
+import {
+	BinFolderName,
+	Decision,
+	ProviderId,
+	Requirement,
+	SwipeDirection,
+	decisionForDirection,
+} from "./enums";
+
+describe("enums", () => {
+	it("maps left to reject and right to keep", () => {
+		expect(decisionForDirection(SwipeDirection.Left)).toBe(Decision.Reject);
+		expect(decisionForDirection(SwipeDirection.Right)).toBe(Decision.Keep);
+	});
+	it("lists all 19 requirements and the real provider", () => {
+		expect(Object.keys(Requirement)).toHaveLength(63);
+		expect(Requirement.R19).toBe("R-19");
+		expect(Requirement.R21).toBe("R-21");
+		expect(Requirement.R26).toBe("R-26");
+		expect(Requirement.R30).toBe("R-30");
+		expect(Requirement.R33).toBe("R-33");
+		expect(Requirement.R36).toBe("R-36");
+		expect(Requirement.R37).toBe("R-37");
+		expect(Requirement.R39).toBe("R-39");
+		expect(Requirement.R42).toBe("R-42");
+		expect(Requirement.R45).toBe("R-45");
+		expect(Requirement.R48).toBe("R-48");
+		expect(Requirement.R50).toBe("R-50");
+		expect(Requirement.R51).toBe("R-51");
+		expect(Requirement.R52).toBe("R-52");
+		expect(Requirement.R53).toBe("R-53");
+		expect(Requirement.R56).toBe("R-56");
+		expect(Requirement.R57).toBe("R-57");
+		expect(Requirement.R59).toBe("R-59");
+		expect(Requirement.R63).toBe("R-63");
+		expect(ProviderId.Http).toBe("http");
+	});
+	it("keeps tuning constants", () => {
+		expect(BinFolderName).toBe("BIN");
+	});
+});

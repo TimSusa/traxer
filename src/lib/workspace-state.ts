@@ -1,0 +1,65 @@
+export const WORKSPACE_STORAGE_KEY = "traxer.workspace.v1";
+
+export interface WorkspaceState {
+	readonly sourcePath: string | null;
+	readonly targetPath: string | null;
+	/** Absolute destination folders chosen by the user; empty until one is picked. */
+	readonly targets: readonly string[];
+	/** Expanded node ids of the left source tree, so a reload lands in the same place. */
+	readonly expandedSources: readonly string[];
+	/** Destination folders expanded to show their tracks; default: all collapsed. */
+	readonly expandedTargets: readonly string[];
+}
+
+export const EMPTY_WORKSPACE: WorkspaceState = {
+	sourcePath: null,
+	targetPath: null,
+	targets: [],
+	expandedSources: ["host"],
+	expandedTargets: [],
+};
+
+function browserStorage(): Storage | null {
+	try {
+		return typeof localStorage === "undefined" ? null : localStorage;
+	} catch {
+		return null;
+	}
+}
+
+export function loadWorkspaceState(storage: Storage | null = browserStorage()): WorkspaceState {
+	if (!storage) return EMPTY_WORKSPACE;
+	try {
+		const raw = storage.getItem(WORKSPACE_STORAGE_KEY);
+		if (!raw) return EMPTY_WORKSPACE;
+		const parsed = JSON.parse(raw) as Partial<WorkspaceState>;
+		const sourcePath = typeof parsed.sourcePath === "string" ? parsed.sourcePath : null;
+		const targetPath = typeof parsed.targetPath === "string" ? parsed.targetPath : null;
+		const targets = Array.isArray(parsed.targets)
+			? parsed.targets.filter((entry): entry is string => typeof entry === "string")
+			: targetPath
+				? [targetPath]
+				: [];
+		const expandedSources = Array.isArray(parsed.expandedSources)
+			? parsed.expandedSources.filter((entry): entry is string => typeof entry === "string")
+			: ["host"];
+		const expandedTargets = Array.isArray(parsed.expandedTargets)
+			? parsed.expandedTargets.filter((entry): entry is string => typeof entry === "string")
+			: [];
+		return { sourcePath, targetPath, targets, expandedSources, expandedTargets };
+	} catch {
+		return EMPTY_WORKSPACE;
+	}
+}
+
+export function saveWorkspaceState(
+	state: WorkspaceState,
+	storage: Storage | null = browserStorage(),
+): void {
+	if (!storage) return;
+	try {
+		storage.setItem(WORKSPACE_STORAGE_KEY, JSON.stringify(state));
+	} catch {
+		// storage may be disabled or full; persistence is best-effort
+	}
+}

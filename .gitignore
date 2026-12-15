@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.svelte-kit/
+.DS_Store
+
+# local / generated data
+fixtures/demo-library/
+coverage/
+.hermes/
+*.tsbuildinfo
+
+# credentials and local config — never committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+credentials*
+npm-debug.log*
+yarn-error.log*
+
+# generated verification logs (host paths / timestamps)
+verification/*.log
